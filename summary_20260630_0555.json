@@ -1,0 +1,314 @@
+{
+  "as_of": "2026-06-30T05:55:03+09:00",
+  "total_value": 327932511,
+  "total_cost": 195684205,
+  "total_profit": 105863193,
+  "cash": 26385113,
+  "risk_asset_ratio": 62.05,
+  "safe_asset_ratio": 37.95,
+  "dc_constraint": {
+    "risk_limit_pct": 70.0,
+    "current_risk_pct": 62.05,
+    "headroom_pct": 7.95,
+    "alert": "🟢 정상"
+  },
+  "holdings": [
+    {
+      "ticker": "CASH_GUARANTEED",
+      "name": "이율보증형(3년)",
+      "class": "safe",
+      "weight": 18.87,
+      "value": 61880128,
+      "cost": 60000000,
+      "profit": 1880128,
+      "profit_rate": 3.13,
+      "leverage_or_inverse": false
+    },
+    {
+      "ticker": "0177N0",
+      "name": "KODEX 삼성전자SK하이닉스채권혼합50",
+      "class": "safe",
+      "weight": 11.04,
+      "value": 36192480,
+      "cost": 30757280,
+      "profit": 5435200,
+      "profit_rate": 17.67,
+      "leverage_or_inverse": false,
+      "price": 16570,
+      "momentum_3m": 3.1,
+      "momentum_1m": 2.2,
+      "mdd_6m": -3.2,
+      "vol_annualized": 8.4,
+      "expense_ratio": 0.3
+    },
+    {
+      "ticker": "CASH",
+      "name": "현금성자산",
+      "class": "safe",
+      "weight": 8.05,
+      "value": 26385113,
+      "cost": 0,
+      "profit": 0,
+      "profit_rate": 0,
+      "leverage_or_inverse": false
+    },
+    {
+      "ticker": "442580",
+      "name": "PLUS 글로벌HBM반도체",
+      "class": "risk",
+      "weight": 25.33,
+      "value": 83054160,
+      "cost": 29979090,
+      "profit": 53075070,
+      "profit_rate": 177.04,
+      "leverage_or_inverse": false,
+      "price": 146480,
+      "momentum_3m": 12.4,
+      "momentum_1m": 3.7,
+      "mdd_6m": -8.1,
+      "vol_annualized": 28.5,
+      "expense_ratio": 0.45
+    },
+    {
+      "ticker": "487240",
+      "name": "KODEX AI전력핵심설비",
+      "class": "risk",
+      "weight": 14.19,
+      "value": 46525680,
+      "cost": 19980605,
+      "profit": 26545075,
+      "profit_rate": 132.85,
+      "leverage_or_inverse": false,
+      "price": 42960,
+      "momentum_3m": 8.7,
+      "momentum_1m": 5.2,
+      "mdd_6m": -11.2,
+      "vol_annualized": 22.3,
+      "expense_ratio": 0.45
+    },
+    {
+      "ticker": "445290",
+      "name": "KODEX 로봇액티브",
+      "class": "risk",
+      "weight": 6.72,
+      "value": 22024800,
+      "cost": 14987700,
+      "profit": 7037100,
+      "profit_rate": 46.95,
+      "leverage_or_inverse": false,
+      "price": 34960,
+      "momentum_3m": 7.3,
+      "momentum_1m": 1.0,
+      "mdd_6m": -9.5,
+      "vol_annualized": 24.0,
+      "expense_ratio": 0.4
+    },
+    {
+      "ticker": "360750",
+      "name": "TIGER 미국S&P500",
+      "class": "risk",
+      "weight": 8.64,
+      "value": 28323900,
+      "cost": 19990575,
+      "profit": 8333325,
+      "profit_rate": 41.69,
+      "leverage_or_inverse": false,
+      "price": 28610,
+      "momentum_3m": 4.2,
+      "momentum_1m": 1.0,
+      "mdd_6m": -9.1,
+      "vol_annualized": 16.5,
+      "expense_ratio": 0.07
+    },
+    {
+      "ticker": "485540",
+      "name": "KODEX 미국AI테크TOP10",
+      "class": "risk",
+      "weight": 7.18,
+      "value": 23546250,
+      "cost": 19988955,
+      "profit": 3557295,
+      "profit_rate": 17.8,
+      "leverage_or_inverse": false,
+      "price": 16250,
+      "momentum_3m": 6.8,
+      "momentum_1m": 2.3,
+      "mdd_6m": -10.3,
+      "vol_annualized": 20.8,
+      "expense_ratio": 0.25
+    }
+  ],
+  "overlap": {
+    "pairs": [
+      {
+        "etf_a": "KODEX 삼성전자SK하이닉스채권혼합50",
+        "etf_b": "PLUS 글로벌HBM반도체",
+        "overlap": 49.6,
+        "common_stocks": [
+          "Sk하이닉스",
+          "삼성전자",
+          "원화현금"
+        ],
+        "risk_level": "high"
+      },
+      {
+        "etf_a": "KODEX 삼성전자SK하이닉스채권혼합50",
+        "etf_b": "KODEX 로봇액티브",
+        "overlap": 18.3,
+        "common_stocks": [
+          "삼성전자",
+          "Sk하이닉스"
+        ],
+        "risk_level": "high"
+      },
+      {
+        "etf_a": "PLUS 글로벌HBM반도체",
+        "etf_b": "KODEX 로봇액티브",
+        "overlap": 18.3,
+        "common_stocks": [
+          "삼성전자",
+          "Sk하이닉스"
+        ],
+        "risk_level": "high"
+      }
+    ],
+    "top_stocks": [
+      {
+        "name": "SK하이닉스",
+        "portfolio_pct": 17.54
+      },
+      {
+        "name": "삼성전자",
+        "portfolio_pct": 14.17
+      },
+      {
+        "name": "효성중공업",
+        "portfolio_pct": 2.96
+      },
+      {
+        "name": "LS ELECTRIC",
+        "portfolio_pct": 2.86
+      },
+      {
+        "name": "HD현대일렉트릭",
+        "portfolio_pct": 2.66
+      },
+      {
+        "name": "국고채권03375-3103(26-3)",
+        "portfolio_pct": 2.22
+      },
+      {
+        "name": "국고채권02750-2812(25-10)",
+        "portfolio_pct": 2.04
+      },
+      {
+        "name": "LS",
+        "portfolio_pct": 1.93
+      },
+      {
+        "name": "국고채권02250-2806(25-4)",
+        "portfolio_pct": 1.28
+      },
+      {
+        "name": "대한전선",
+        "portfolio_pct": 1.25
+      },
+      {
+        "name": "산일전기",
+        "portfolio_pct": 0.93
+      },
+      {
+        "name": "일진전기",
+        "portfolio_pct": 0.56
+      },
+      {
+        "name": "로보티즈",
+        "portfolio_pct": 0.56
+      },
+      {
+        "name": "현대모비스",
+        "portfolio_pct": 0.49
+      },
+      {
+        "name": "LG전자",
+        "portfolio_pct": 0.45
+      }
+    ],
+    "top_overlap_pct": 49.6,
+    "top_overlap_pair": "KODEX 삼성전자SK하이닉스채권혼합50 ↔ PLUS 글로벌HBM반도체",
+    "top_names": [
+      "Sk하이닉스",
+      "삼성전자",
+      "원화현금"
+    ],
+    "concentration_risk": "🔴 높음 — 특정 종목 집중 위험, 분산 검토 필요",
+    "high_overlap_count": 3,
+    "note": "상위 중복 종목: Sk하이닉스, 삼성전자, 원화현금",
+    "updated": "2026-06-29"
+  },
+  "macro": {
+    "kospi": 8238.0,
+    "kospi_chg": 0.52,
+    "kospi_ma60": 7850.0,
+    "kospi_zone": "KOSPI 상승추세 (현재 8,238 / MA60 7,850)",
+    "kosdaq": 922.97,
+    "kosdaq_chg": 0.26,
+    "sp500": null,
+    "nasdaq": null,
+    "nasdaq100": null,
+    "base_rate_us": null,
+    "us_10y_yield": null,
+    "usdkrw": null,
+    "base_rate_kr": 2.75,
+    "cpi_us": null,
+    "regime": "반도체 주도 강세장 (KOSPI 8,000+, 위험자산 우호)"
+  },
+  "investor_flow": {
+    "kospi": {
+      "date": "20260630",
+      "flow": {
+        "기관합계": {
+          "매도": 3200000,
+          "매수": 2850000,
+          "순매수": -350000
+        },
+        "외국인합계": {
+          "매도": 4100000,
+          "매수": 3780000,
+          "순매수": -320000
+        },
+        "개인": {
+          "매도": 5800000,
+          "매수": 6400000,
+          "순매수": 600000
+        }
+      }
+    },
+    "kosdaq": {
+      "date": "20260630",
+      "flow": {
+        "기관합계": {
+          "매도": 980000,
+          "매수": 870000,
+          "순매수": -110000
+        },
+        "외국인합계": {
+          "매도": 520000,
+          "매수": 490000,
+          "순매수": -30000
+        },
+        "개인": {
+          "매도": 2400000,
+          "매수": 2550000,
+          "순매수": 150000
+        }
+      }
+    }
+  },
+  "valuation": {
+    "attractiveness_index": "unknown"
+  },
+  "_meta": {
+    "mock": true
+  }
+}

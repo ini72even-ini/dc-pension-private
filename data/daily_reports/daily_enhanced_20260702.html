@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC형 퇴직연금 종합 리포트 — 2026-07-02</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: #f0f2f5; color: #1a1a1a; font-size: 14px; line-height: 1.6;
+}
+.container { max-width: 880px; margin: 0 auto; padding: 20px 16px; }
+
+/* 헤더 */
+.header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1a4b8f 100%);
+  color: #fff; border-radius: 14px; padding: 24px 28px; margin-bottom: 16px;
+  position: relative; overflow: hidden;
+}
+.header::after {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px; background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.header h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.header .sub { font-size: 12px; opacity: .75; }
+.header .badge-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.15);
+}
+
+/* 카드 */
+.card {
+  background: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.08);
+}
+.card-title {
+  font-size: 12px; font-weight: 700; color: #555; text-transform: uppercase;
+  letter-spacing: .6px; margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
+}
+
+/* KPI 그리드 */
+.kpi-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+@media(min-width:540px){ .kpi-grid { grid-template-columns: repeat(4,1fr); } }
+.kpi { background: #f8f9fa; border-radius: 10px; padding: 14px; text-align: center; }
+.kpi-value { font-size: 20px; font-weight: 800; }
+.kpi-label { font-size: 11px; color: #888; margin-top: 3px; }
+
+/* 비중 바 */
+.ratio-bar { height: 22px; border-radius: 11px; overflow: hidden; display: flex; margin: 8px 0; }
+.ratio-risk { background: #e53e3e; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+.ratio-safe { background: #2b6cb0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+.ratio-cash { background: #718096; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+
+/* 시장 그리드 */
+.market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; }
+.market-item { background: #f8f9fa; border-radius: 8px; padding: 10px 12px; }
+.market-item.macro { background: #ebf4fd; }
+.market-label { font-size: 10px; color: #888; margin-bottom: 2px; }
+.market-value { font-weight: 700; font-size: 15px; }
+
+/* 투자자 흐름 */
+.flow-bar-wrap { display: grid; grid-template-columns: 60px 1fr 80px; gap: 4px; align-items: center; font-size: 11px; margin-bottom: 4px; }
+.flow-bar { background: #f1f3f5; border-radius: 3px; height: 14px; overflow: hidden; }
+.flow-fill-sell { background: #e53e3e; height: 100%; border-radius: 3px; }
+.flow-fill-buy  { background: #2b6cb0; height: 100%; border-radius: 3px; }
+.flow-fill-net-pos { background: #38a169; height: 100%; border-radius: 3px; }
+.flow-fill-net-neg { background: #e53e3e; height: 100%; border-radius: 3px; }
+
+/* 분석 카드 */
+.insight-card {
+  background: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.08);
+}
+.insight-list { list-style: none; padding: 0; }
+.insight-list li {
+  display: flex; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+.insight-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.insight-num {
+  flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: #fff;
+}
+.insight-body { flex: 1; }
+.insight-title { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+.insight-desc { font-size: 12px; color: #555; line-height: 1.5; }
+
+/* 테이블 */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  background: #f1f3f5; color: #555; font-size: 11px; font-weight: 700;
+  padding: 8px 7px; text-align: right; border-bottom: 2px solid #dee2e6;
+}
+th:first-child { text-align: left; }
+td { padding: 8px 7px; border-bottom: 1px solid #f1f3f5; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+
+/* 신호 배지 */
+.sig-hold    { background: #c6f6d5; color: #22543d; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+.sig-monitor { background: #fefcbf; color: #744210; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+.sig-sell    { background: #fed7d7; color: #742a2a; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+
+/* 점수 바 */
+.score-wrap { display: flex; align-items: center; gap: 8px; }
+.score-val  { font-weight: 800; font-size: 15px; min-width: 36px; }
+.score-bar  { flex: 1; background: #eee; border-radius: 4px; height: 6px; }
+.score-fill-green  { background: #38a169; height: 100%; border-radius: 4px; }
+.score-fill-yellow { background: #d69e2e; height: 100%; border-radius: 4px; }
+.score-fill-red    { background: #e53e3e; height: 100%; border-radius: 4px; }
+
+/* 워치리스트 카드 */
+.wl-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.wl-item {
+  flex: 1; min-width: 160px; background: #f8f9fa;
+  border-radius: 10px; padding: 12px 14px;
+  border-left: 3px solid #2b6cb0;
+}
+.wl-rank { font-size: 10px; color: #888; margin-bottom: 2px; }
+.wl-name { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.wl-score { font-size: 20px; font-weight: 800; }
+.wl-meta { font-size: 11px; color: #666; margin-top: 4px; }
+
+/* 시스템 업그레이드 배지 */
+.upgrade-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.upgrade-item {
+  background: #ebf8ff; border: 1px solid #90cdf4; border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; color: #2c5282; font-weight: 600;
+}
+
+/* 매매일지 */
+.trade-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #f1f3f5; }
+.trade-row:last-child { border-bottom: none; }
+.trade-badge-buy  { background: #c6f6d5; color: #22543d; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.trade-badge-sell { background: #fed7d7; color: #742a2a; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+
+/* 알림 박스 */
+.alert-warn { background: #fffbeb; border: 1px solid #f6e05e; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 12px; }
+.alert-info { background: #ebf8ff; border: 1px solid #90cdf4; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 12px; }
+.alert-danger { background: #fff5f5; border: 1px solid #fc8181; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 12px; }
+
+/* 탭 버튼 */
+.tab-btn {
+  padding: 5px 18px; border: none; border-radius: 20px; font-size: 12px;
+  font-weight: 700; cursor: pointer; background: #f1f3f5; color: #333;
+}
+.tab-btn.active { background: #1a4b8f; color: #fff; }
+
+/* 풋터 */
+.footer { text-align: center; color: #aaa; font-size: 11px; padding: 20px 0; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ─── 헤더 ─── -->
+<div class="header">
+  <h1>📊 DC형 퇴직연금 종합 투자 리포트</h1>
+  <div class="sub">기준일: 2026-07-02 &nbsp;|&nbsp; 시스템: ETF 5팩터 스코어링 v2.1 &nbsp;|&nbsp; 전일 비교: 2026-06-30</div>
+  <div class="badge-row">
+    <span class="badge">✅ 5팩터 스코어링 LIVE</span>
+    <span class="badge">📧 Gmail+Telegram 알림</span>
+    <span class="badge">📒 매매일지 시스템</span>
+    <span class="badge">🔍 ETF 34종 스크리너</span>
+    <span class="badge">🔔 평일 15:45 자동 실행</span>
+  </div>
+</div>
+
+<!-- ─── 시스템 업그레이드 현황 ─── -->
+<div class="card">
+  <div class="card-title">⚙️ 시스템 업그레이드 현황 (6/30 → 7/2)</div>
+  <div class="upgrade-grid">
+    <div class="upgrade-item">🚀 5팩터 실시간 스코어링<br><span style="font-size:11px;color:#4a90d9">모멘텀+수급+매크로+펀더멘탈+감성</span></div>
+    <div class="upgrade-item">📊 pykrx OHLCV 안정화<br><span style="font-size:11px;color:#4a90d9">sentinel 버그 제거 → 수급 31/34 LIVE</span></div>
+    <div class="upgrade-item">📩 자동 알림 시스템<br><span style="font-size:11px;color:#4a90d9">Gmail HTML + Telegram 요약 동시 발송</span></div>
+    <div class="upgrade-item">📒 매매일지 자동화<br><span style="font-size:11px;color:#4a90d9">record_trade.py CLI 기록 시스템</span></div>
+    <div class="upgrade-item">🎯 티어별 백분위 분리<br><span style="font-size:11px;color:#4a90d9">국내/해외지수/테마 독립 비교</span></div>
+    <div class="upgrade-item">🔄 리밸런싱 실행 완료<br><span style="font-size:11px;color:#4a90d9">KODEX 증권 매도 → 코스닥글로벌 편입</span></div>
+  </div>
+</div>
+
+<!-- ─── 포트폴리오 현황 KPI ─── -->
+<div class="card">
+  <div class="card-title">📈 포트폴리오 현황</div>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-value" style="font-size:17px">₩327.9M</div>
+      <div class="kpi-label">총 평가액</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#38a169;font-size:17px">₩105.9M</div>
+      <div class="kpi-label">총 수익금</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#38a169">+34.2%</div>
+      <div class="kpi-label">전체 수익률</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#d69e2e">65.1%</div>
+      <div class="kpi-label">위험자산 비중</div>
+    </div>
+  </div>
+
+  <!-- 비중 바 -->
+  <div style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:5px">
+      <span>자산 배분</span>
+      <span>위험 65.1% / 안전 29.9% / 현금 5.0%</span>
+    </div>
+    <div class="ratio-bar">
+      <div class="ratio-risk" style="width:65.1%">위험 65.1%</div>
+      <div class="ratio-safe" style="width:29.9%">안전 29.9%</div>
+      <div class="ratio-cash" style="width:5.0%">현금</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <div class="alert-info" style="flex:1;margin:0">
+        📉 <strong>6/30 대비 개선:</strong> 위험자산 69.7% → 65.1% (-4.6%p)<br>
+        KODEX 증권 매도 + 코스닥글로벌 신규 편입으로 포트폴리오 재편 완료
+      </div>
+      <div class="alert-info" style="flex:1;margin:0">
+        💰 <strong>추가 매수 여력:</strong> 한도(70%)까지 4.9%p<br>
+        약 <strong>1,600만원</strong> 추가 매수 가능 &nbsp;|&nbsp; 현금 보유: ₩16.4M
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 시장 현황 ─── -->
+<div class="card">
+  <div class="card-title">📡 시장 현황 <span style="font-size:10px;color:#999;font-weight:400;letter-spacing:0">— 2026-06-30 최종 / 매크로 2026-07-02 기준</span></div>
+  <div class="market-grid">
+    <div class="market-item">
+      <div class="market-label">🇰🇷 KOSPI</div>
+      <div class="market-value">2,850.00</div>
+      <div style="font-size:11px;color:#38a169;margin-top:2px">MA60 2,780 상회 ▲ 상승추세</div>
+    </div>
+    <div class="market-item">
+      <div class="market-label">🇰🇷 KOSDAQ</div>
+      <div class="market-value">—</div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px">실시간 조회 확인 필요</div>
+    </div>
+    <div class="market-item">
+      <div class="market-label">💱 USD/KRW</div>
+      <div class="market-value">1,365원</div>
+      <div style="font-size:11px;color:#e53e3e;margin-top:2px">원화 강세 → 해외ETF 환율 불리</div>
+    </div>
+    <div class="market-item">
+      <div class="market-label">🇺🇸 S&P500 / NASDAQ</div>
+      <div class="market-value">—</div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px">실시간 조회 필요</div>
+    </div>
+    <div class="market-item macro">
+      <div class="market-label">🏦 미국 기준금리 (FFR)</div>
+      <div class="market-value">3.63%</div>
+      <div style="font-size:11px;color:#2b6cb0;margin-top:2px">고점 5.5%에서 인하 진행 중</div>
+    </div>
+    <div class="market-item macro">
+      <div class="market-label">📋 미국 10Y 국채</div>
+      <div class="market-value">4.44%</div>
+      <div style="font-size:11px;color:#555;margin-top:2px">인하 기대 선반영, 스프레드 -81bp</div>
+    </div>
+    <div class="market-item macro">
+      <div class="market-label">🇰🇷 한국 기준금리</div>
+      <div class="market-value">2.75%</div>
+      <div style="font-size:11px;color:#2b6cb0;margin-top:2px">선제 인하 중, 채권 유리</div>
+    </div>
+    <div class="market-item macro">
+      <div class="market-label">📊 CPI (YoY)</div>
+      <div class="market-value" style="color:#888">0.0%</div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px">ECOS 집계 지연 — 확인 필요</div>
+    </div>
+  </div>
+  <div style="margin-top:12px;background:#f8f9fa;border-radius:8px;padding:10px 14px;font-size:12px;color:#444">
+    📌 매크로 국면 신호:
+    <span style="background:#bee3f8;color:#2c5282;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-left:4px">us10y_neutral</span>
+    <span style="background:#c6f6d5;color:#22543d;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-left:4px">cpi_stable</span>
+    <span style="background:#fefcbf;color:#744210;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-left:4px">gdp_moderate</span>
+    <span style="background:#bee3f8;color:#2c5282;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-left:4px">kr_rate_neutral</span>
+  </div>
+</div>
+
+<!-- ─── 투자자별 매매동향 ─── -->
+<div class="card">
+  <div class="card-title">👥 투자자별 매매동향 <span style="font-size:10px;color:#999;font-weight:400;letter-spacing:0">— 2026-06-30 기준 (억원)</span></div>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <button class="tab-btn active" id="tab-kp"
+      onclick="document.getElementById('flow-kp').style.display='block';document.getElementById('flow-kd').style.display='none';this.className='tab-btn active';document.getElementById('tab-kd').className='tab-btn'">
+      KOSPI
+    </button>
+    <button class="tab-btn" id="tab-kd"
+      onclick="document.getElementById('flow-kd').style.display='block';document.getElementById('flow-kp').style.display='none';this.className='tab-btn active';document.getElementById('tab-kp').className='tab-btn'">
+      KOSDAQ
+    </button>
+  </div>
+
+  <!-- KOSPI -->
+  <div id="flow-kp">
+    <div style="font-size:11px;color:#888;margin-bottom:10px">기준일: 2026-06-30</div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:#333;margin-bottom:5px">기관</div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매도</span><div class="flow-bar"><div class="flow-fill-sell" style="width:50%"></div></div><span style="color:#e53e3e;font-weight:600">+3조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매수</span><div class="flow-bar"><div class="flow-fill-buy" style="width:44.5%"></div></div><span style="color:#2b6cb0;font-weight:600">+3조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">순매수</span><div class="flow-bar"><div class="flow-fill-net-neg" style="width:5.5%"></div></div><span style="color:#e53e3e;font-weight:700">▼ 3,500억</span></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:#333;margin-bottom:5px">외국인</div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매도</span><div class="flow-bar"><div class="flow-fill-sell" style="width:64.1%"></div></div><span style="color:#e53e3e;font-weight:600">+4조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매수</span><div class="flow-bar"><div class="flow-fill-buy" style="width:59.1%"></div></div><span style="color:#2b6cb0;font-weight:600">+4조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">순매수</span><div class="flow-bar"><div class="flow-fill-net-neg" style="width:5%"></div></div><span style="color:#e53e3e;font-weight:700">▼ 3,200억</span></div>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#333;margin-bottom:5px">개인</div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매도</span><div class="flow-bar"><div class="flow-fill-sell" style="width:90.6%"></div></div><span style="color:#e53e3e;font-weight:600">+6조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매수</span><div class="flow-bar"><div class="flow-fill-buy" style="width:100%"></div></div><span style="color:#2b6cb0;font-weight:600">+6조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">순매수</span><div class="flow-bar"><div class="flow-fill-net-pos" style="width:9.4%"></div></div><span style="color:#38a169;font-weight:700">▲ 6,000억</span></div>
+    </div>
+  </div>
+  <!-- KOSDAQ -->
+  <div id="flow-kd" style="display:none">
+    <div style="font-size:11px;color:#888;margin-bottom:10px">기준일: 2026-06-30</div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:#333;margin-bottom:5px">기관</div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매도</span><div class="flow-bar"><div class="flow-fill-sell" style="width:38.4%"></div></div><span style="color:#e53e3e;font-weight:600">9,800억</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매수</span><div class="flow-bar"><div class="flow-fill-buy" style="width:34.1%"></div></div><span style="color:#2b6cb0;font-weight:600">8,700억</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">순매수</span><div class="flow-bar"><div class="flow-fill-net-neg" style="width:4.3%"></div></div><span style="color:#e53e3e;font-weight:700">▼ 1,100억</span></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:#333;margin-bottom:5px">외국인</div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매도</span><div class="flow-bar"><div class="flow-fill-sell" style="width:20.4%"></div></div><span style="color:#e53e3e;font-weight:600">5,200억</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매수</span><div class="flow-bar"><div class="flow-fill-buy" style="width:19.2%"></div></div><span style="color:#2b6cb0;font-weight:600">4,900억</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">순매수</span><div class="flow-bar"><div class="flow-fill-net-neg" style="width:1.2%"></div></div><span style="color:#e53e3e;font-weight:700">▼ 300억</span></div>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#333;margin-bottom:5px">개인</div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매도</span><div class="flow-bar"><div class="flow-fill-sell" style="width:94.1%"></div></div><span style="color:#e53e3e;font-weight:600">+2조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">매수</span><div class="flow-bar"><div class="flow-fill-buy" style="width:100%"></div></div><span style="color:#2b6cb0;font-weight:600">+3조</span></div>
+      <div class="flow-bar-wrap"><span style="color:#666;text-align:right">순매수</span><div class="flow-bar"><div class="flow-fill-net-pos" style="width:5.9%"></div></div><span style="color:#38a169;font-weight:700">▲ 1,500억</span></div>
+    </div>
+  </div>
+  <div style="margin-top:12px;background:#f8f9fa;border-radius:6px;padding:8px 12px;font-size:12px;color:#444">
+    <strong>KOSPI</strong> 외국인 <span style="color:#e53e3e;font-weight:700">순매도 3,200억</span> / 기관 <span style="color:#e53e3e;font-weight:700">순매도 3,500억</span> / 개인 <span style="color:#38a169;font-weight:700">순매수 6,000억</span>
+    &nbsp;|&nbsp; <strong>KOSDAQ</strong> 외국인 <span style="color:#e53e3e;font-weight:700">순매도 300억</span> / 기관 <span style="color:#e53e3e;font-weight:700">순매도 1,100억</span>
+  </div>
+</div>
+
+<!-- ─── 시장 분석 핵심 5가지 ─── -->
+<div class="insight-card">
+  <div class="card-title">🔭 시장 분석 핵심 포인트 TOP 5</div>
+  <ul class="insight-list">
+    <li>
+      <div class="insight-num" style="background:#2b6cb0">1</div>
+      <div class="insight-body">
+        <div class="insight-title">금리 인하 사이클 진행 중 — 위험자산에 우호적</div>
+        <div class="insight-desc">Fed 기준금리 3.63% (고점 5.5% 대비 약 190bp 인하). 미국 10Y 4.44%는 인하 기대를 선반영한 수준. 한국도 기준금리 2.75%로 선제 인하 중. 전반적으로 유동성 환경은 위험자산에 긍정적이며, 채권 혼합형 ETF(삼성전자·하이닉스채권혼합50)도 강세 국면.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#e53e3e">2</div>
+      <div class="insight-body">
+        <div class="insight-title">외국인·기관 동반 순매도 — 단기 수급 부담</div>
+        <div class="insight-desc">6월 30일 KOSPI 기준 외국인 순매도 3,200억 + 기관 순매도 3,500억 vs 개인 순매수 6,000억. 개인이 유동성을 받쳐주는 구조는 단기 지지는 되지만 추세 반전 동력은 약함. KOSDAQ은 상대적으로 외국인 이탈 규모(-300억)가 작아 코스닥 계열 ETF에 유리.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#38a169">3</div>
+      <div class="insight-body">
+        <div class="insight-title">KOSPI 상승추세 유지 — MA60 돌파 확인</div>
+        <div class="insight-desc">KOSPI 2,850은 MA60(2,780) 상회로 중기 상승추세 유지 중. 단, 상반기 급등(2,500→2,850, +14%) 이후 차익실현 구간 진입 가능성 존재. 국내 주식 ETF(AI전력설비, 코스닥글로벌)는 조정 시 추가 매수 기회로 활용.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#d69e2e">4</div>
+      <div class="insight-body">
+        <div class="insight-title">원화 강세(USD/KRW 1,365) — 해외 ETF 수익 환율 역풍</div>
+        <div class="insight-desc">달러 약세 기조 지속 시 TIGER 미국S&P500(360750), KODEX AI테크TOP10(485540) 등 달러 자산 ETF의 원화 환산 수익률이 잠식됨. 현재 보유 해외지수·해외테마 ETF 비중 조정 시 환율 방향 추가 고려 필요. 반대로 코스닥·국내 ETF에는 상대적 유리 환경.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#805ad5">5</div>
+      <div class="insight-body">
+        <div class="insight-title">AI·반도체 단기 조정 진입 — 중장기 구조는 유효</div>
+        <div class="insight-desc">7월 2일 보유 종목 당일 등락: PLUS 글로벌HBM -2.54%, KODEX AI전력 -3.30%, 코스닥글로벌 -4.35%. 단기 차익실현 압력 존재. 그러나 글로벌 AI 인프라 투자 사이클(2026~2028)은 진행 중으로, 조정 시 매수 기회로 해석 가능. HBM반도체 80.4점 HOLD 신호 유지.</div>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- ─── 보유 종목 점검 테이블 ─── -->
+<div class="card">
+  <div class="card-title">💼 보유 종목 5팩터 점검 (2026-07-02)</div>
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left">종목명</th>
+          <th>종합점수</th>
+          <th>신호</th>
+          <th style="text-align:right">현재가</th>
+          <th style="text-align:right">평가금액</th>
+          <th style="text-align:right">수익률</th>
+          <th style="text-align:right">팩터 (M/S/Ma/F/Se)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px 7px">
+            <div style="font-weight:700">PLUS 글로벌AI반도체(HBM)</div>
+            <div style="font-size:11px;color:#888">442580 · 해외테마</div>
+          </td>
+          <td style="padding:10px 7px">
+            <div class="score-wrap">
+              <span class="score-val" style="color:#38a169">80.4</span>
+              <div class="score-bar"><div class="score-fill-green" style="width:80%"></div></div>
+            </div>
+          </td>
+          <td style="padding:10px 7px;text-align:center"><span class="sig-hold">✅ HOLD</span></td>
+          <td style="text-align:right;padding:10px 7px">₩126,275<br><span style="font-size:11px;color:#e53e3e">▼2.54%</span></td>
+          <td style="text-align:right;padding:10px 7px;color:#888">₩71,597,925</td>
+          <td style="text-align:right;padding:10px 7px"><span style="color:#38a169;font-weight:700">+177.0%</span></td>
+          <td style="text-align:right;padding:10px 7px;font-size:11px;color:#666">M25 / S20 / Ma7 / F22 / Se6</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 7px">
+            <div style="font-weight:700">KODEX AI전력핵심설비</div>
+            <div style="font-size:11px;color:#888">487240 · 국내주식</div>
+          </td>
+          <td style="padding:10px 7px">
+            <div class="score-wrap">
+              <span class="score-val" style="color:#38a169">68.2</span>
+              <div class="score-bar"><div class="score-fill-green" style="width:68%"></div></div>
+            </div>
+          </td>
+          <td style="padding:10px 7px;text-align:center"><span class="sig-hold">✅ HOLD</span></td>
+          <td style="text-align:right;padding:10px 7px">₩43,305<br><span style="font-size:11px;color:#e53e3e">▼3.30%</span></td>
+          <td style="text-align:right;padding:10px 7px;color:#888">₩46,899,315</td>
+          <td style="text-align:right;padding:10px 7px"><span style="color:#38a169;font-weight:700">+132.9%</span></td>
+          <td style="text-align:right;padding:10px 7px;font-size:11px;color:#666">M25 / S20 / Ma7 / F15 / Se2</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 7px">
+            <div style="font-weight:700">KODEX 코스닥글로벌 <span style="font-size:10px;background:#fefcbf;color:#744210;padding:1px 5px;border-radius:8px;margin-left:4px">신규</span></div>
+            <div style="font-size:11px;color:#888">461450 · 국내지수</div>
+          </td>
+          <td style="padding:10px 7px">
+            <div class="score-wrap">
+              <span class="score-val" style="color:#d69e2e">48.1</span>
+              <div class="score-bar"><div class="score-fill-yellow" style="width:48%"></div></div>
+            </div>
+          </td>
+          <td style="padding:10px 7px;text-align:center"><span class="sig-monitor">⚠️ MONITOR</span></td>
+          <td style="text-align:right;padding:10px 7px">₩16,835<br><span style="font-size:11px;color:#e53e3e">▼4.35%</span></td>
+          <td style="text-align:right;padding:10px 7px;color:#888">₩9,814,805</td>
+          <td style="text-align:right;padding:10px 7px"><span style="color:#888">0.0%</span></td>
+          <td style="text-align:right;padding:10px 7px;font-size:11px;color:#666">M10 / S8 / Ma11 / F15 / Se4</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 7px">
+            <div style="font-weight:700">TIGER 미국S&P500</div>
+            <div style="font-size:11px;color:#888">360750 · 해외지수</div>
+          </td>
+          <td style="padding:10px 7px">
+            <div class="score-wrap">
+              <span class="score-val" style="color:#e53e3e">45.3</span>
+              <div class="score-bar"><div class="score-fill-red" style="width:45%"></div></div>
+            </div>
+          </td>
+          <td style="padding:10px 7px;text-align:center"><span class="sig-sell">🔶 SELL WATCH</span></td>
+          <td style="text-align:right;padding:10px 7px">₩28,875<br><span style="font-size:11px;color:#38a169">▲0.10%</span></td>
+          <td style="text-align:right;padding:10px 7px;color:#888">₩28,586,250</td>
+          <td style="text-align:right;padding:10px 7px"><span style="color:#38a169;font-weight:700">+41.7%</span></td>
+          <td style="text-align:right;padding:10px 7px;font-size:11px;color:#666">M8 / S5 / Ma20 / F10 / Se3</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 7px">
+            <div style="font-weight:700">KODEX AI테크TOP10</div>
+            <div style="font-size:11px;color:#888">485540 · 해외테마</div>
+          </td>
+          <td style="padding:10px 7px">
+            <div class="score-wrap">
+              <span class="score-val" style="color:#e53e3e">31.6</span>
+              <div class="score-bar"><div class="score-fill-red" style="width:31%"></div></div>
+            </div>
+          </td>
+          <td style="padding:10px 7px;text-align:center"><span class="sig-sell">🔶 SELL WATCH</span></td>
+          <td style="text-align:right;padding:10px 7px">₩16,450<br><span style="font-size:11px;color:#e53e3e">▼0.30%</span></td>
+          <td style="text-align:right;padding:10px 7px;color:#888">₩23,836,050</td>
+          <td style="text-align:right;padding:10px 7px"><span style="color:#38a169;font-weight:700">+17.8%</span></td>
+          <td style="text-align:right;padding:10px 7px;font-size:11px;color:#666">M0 / S0 / Ma7 / F23 / Se2</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 7px">
+            <div style="font-weight:700">KODEX 로봇액티브</div>
+            <div style="font-size:11px;color:#888">445290 · 국내주식</div>
+          </td>
+          <td style="padding:10px 7px">
+            <div class="score-wrap">
+              <span class="score-val" style="color:#e53e3e">23.2</span>
+              <div class="score-bar"><div class="score-fill-red" style="width:23%"></div></div>
+            </div>
+          </td>
+          <td style="padding:10px 7px;text-align:center"><span class="sig-sell">🔶 SELL WATCH</span></td>
+          <td style="text-align:right;padding:10px 7px">₩32,370<br><span style="font-size:11px;color:#e53e3e">▼1.01%</span></td>
+          <td style="text-align:right;padding:10px 7px;color:#888">₩20,393,100</td>
+          <td style="text-align:right;padding:10px 7px"><span style="color:#38a169;font-weight:700">+47.0%</span></td>
+          <td style="text-align:right;padding:10px 7px;font-size:11px;color:#666">M0 / S0 / Ma7 / F15 / Se2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:#666">
+    <span>✅ HOLD ≥ 55pt</span>
+    <span>⚠️ MONITOR 48~54pt</span>
+    <span>🔶 SELL WATCH &lt;48pt (4주 미만)</span>
+    <span>🔴 SELL &lt;45pt × 4주 연속</span>
+    <span style="margin-left:auto;color:#888">팩터: M=모멘텀 / S=수급 / Ma=매크로 / F=펀더멘탈 / Se=감성</span>
+  </div>
+
+  <!-- 안전자산 현황 -->
+  <div style="margin-top:16px;padding-top:14px;border-top:1px solid #f1f3f5">
+    <div style="font-size:12px;font-weight:700;color:#555;margin-bottom:10px">🛡️ 안전자산 현황</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px">
+      <div style="background:#ebf4fd;border-radius:8px;padding:10px 12px">
+        <div style="color:#888;font-size:10px;margin-bottom:3px">이율보증형(3년)</div>
+        <div style="font-weight:700">₩61,880,128</div>
+        <div style="color:#38a169;font-size:11px">+3.1% (고정)</div>
+      </div>
+      <div style="background:#ebf4fd;border-radius:8px;padding:10px 12px">
+        <div style="color:#888;font-size:10px;margin-bottom:3px">삼성전자·하이닉스혼합50</div>
+        <div style="font-weight:700">₩36,192,480</div>
+        <div style="color:#38a169;font-size:11px">+17.7%</div>
+      </div>
+      <div style="background:#f8f9fa;border-radius:8px;padding:10px 12px">
+        <div style="color:#888;font-size:10px;margin-bottom:3px">현금성자산</div>
+        <div style="font-weight:700">₩16,395,408</div>
+        <div style="color:#888;font-size:11px">추가 매수 대기</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 포트폴리오 전략 5가지 ─── -->
+<div class="insight-card">
+  <div class="card-title">🎯 현재 포트폴리오 투자 전략 TOP 5</div>
+  <ul class="insight-list">
+    <li>
+      <div class="insight-num" style="background:#38a169">1</div>
+      <div class="insight-body">
+        <div class="insight-title">HBM반도체(442580) — 핵심 포지션 유지, 분할 익절 기준 설정</div>
+        <div class="insight-desc">80.4점 HOLD. 전체 포트의 21.8% 비중으로 단일 종목 최대. +177% 수익 실현 중이나 AI 데이터센터 HBM 수요가 구조적으로 확장 중이므로 단기 조정(-5% 이내)에 매도하지 않는다. 다만 25% 초과 시 초과분(약 1,000만원)만 분할 매도하여 비중 관리. 단기 -2.54% 하락은 노이즈로 판단.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#38a169">2</div>
+      <div class="insight-body">
+        <div class="insight-title">AI전력핵심설비(487240) — 현 비중 유지, 추가 매수 검토 가능</div>
+        <div class="insight-desc">68.2점 HOLD. +132.9% 수익. 미국 AI 데이터센터 전력 인프라(변압기·전력망) 수요는 2026~2028년 집중 투자 사이클. 국내 주식 ETF이므로 환율 리스크 없음. 현재 14.3% 비중이며, 코스닥글로벌 편입 후 위험자산 여유(4.9%p) 내에서 500만원 추가 매수 검토 가능.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#e53e3e">3</div>
+      <div class="insight-body">
+        <div class="insight-title">SELL WATCH 3종 — 주간 모니터링 필수, 4주 연속 유지 시 매도 집행</div>
+        <div class="insight-desc">로봇액티브(23.2점), AI테크TOP10(31.6점), S&P500(45.3점) 모두 SELL WATCH 진입. 특히 로봇액티브(23.2점)와 AI테크TOP10(31.6점)은 모멘텀(M)·수급(S) 점수가 0점으로 단기 추세 완전 이탈. 4주 연속 SELL WATCH 유지 = 자동 매도 신호. S&P500(45.3점)은 매크로 점수 20점으로 방어적이므로 4주 경과 후 판단.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#d69e2e">4</div>
+      <div class="insight-body">
+        <div class="insight-title">코스닥글로벌(461450) 신규 편입 — 손절 기준 명확히 설정</div>
+        <div class="insight-desc">7/2 신규매수 @17,135원, 현재 16,835원(-1.75%). MONITOR(48.1점) 신호. 코스닥 지수 구조적 저평가(PER 상대적으로 낮음) 및 외국인 이탈 규모 작음(순매도 300억). 손절 기준: 매수가 -10% = 15,400원 이하 3일 연속 유지 시. 목표가: 19,000원(+10.9%) 도달 시 일부 익절.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#2b6cb0">5</div>
+      <div class="insight-body">
+        <div class="insight-title">현금 ₩16.4M 활용 전략 — SELL WATCH 매도 연계 로테이션</div>
+        <div class="insight-desc">현재 현금 16.4M + 위험자산 여유 1,600만원 = 최대 3,200만원 이내 추가 매수 가능. SELL WATCH 매도 발생 시(로봇액티브·AI테크TOP10 예상) 그 금액을 워치리스트 1~2위(2차전지산업·코스닥150)로 즉시 교체 매수하는 로테이션 전략. 현금을 장기 유휴화하지 않는다.</div>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- ─── 워치리스트 ─── -->
+<div class="card">
+  <div class="card-title">📋 워치리스트 상위 후보 — ETF 스크리너 결과 (34종 분석)</div>
+  <div class="wl-grid">
+    <div class="wl-item" style="border-left-color:#38a169">
+      <div class="wl-rank">🥇 1위</div>
+      <div class="wl-name">KODEX 2차전지산업</div>
+      <div class="wl-score" style="color:#38a169">68.2</div>
+      <div class="wl-meta">3M <span style="color:#38a169;font-weight:700">+53.7%</span> &nbsp;·&nbsp; 2차전지</div>
+    </div>
+    <div class="wl-item" style="border-left-color:#38a169">
+      <div class="wl-rank">🥈 2위</div>
+      <div class="wl-name">TIGER 코스닥150</div>
+      <div class="wl-score" style="color:#38a169">66.2</div>
+      <div class="wl-meta">3M <span style="color:#38a169;font-weight:700">+53.1%</span> &nbsp;·&nbsp; 코스닥150</div>
+    </div>
+    <div class="wl-item" style="border-left-color:#38a169">
+      <div class="wl-rank">🥉 3위</div>
+      <div class="wl-name">TIGER 차이나CSI300</div>
+      <div class="wl-score" style="color:#38a169">61.1</div>
+      <div class="wl-meta">3M <span style="color:#38a169;font-weight:700">+77.3%</span> &nbsp;·&nbsp; 중국 신흥국</div>
+    </div>
+    <div class="wl-item" style="border-left-color:#d69e2e">
+      <div class="wl-rank">4위</div>
+      <div class="wl-name">TIGER 금융</div>
+      <div class="wl-score" style="color:#d69e2e">58.2</div>
+      <div class="wl-meta">3M <span style="color:#38a169;font-weight:700">+3.7%</span> &nbsp;·&nbsp; 금융</div>
+    </div>
+    <div class="wl-item" style="border-left-color:#d69e2e">
+      <div class="wl-rank">5위</div>
+      <div class="wl-name">KODEX 반도체</div>
+      <div class="wl-score" style="color:#d69e2e">57.5</div>
+      <div class="wl-meta">3M <span style="color:#38a169;font-weight:700">+55.6%</span> &nbsp;·&nbsp; 반도체/IT</div>
+    </div>
+    <div class="wl-item" style="border-left-color:#d69e2e">
+      <div class="wl-rank">6위</div>
+      <div class="wl-name">KODEX 미국AI전력&amp;인프라</div>
+      <div class="wl-score" style="color:#d69e2e">56.8</div>
+      <div class="wl-meta">3M <span style="color:#888">+0.0%</span> &nbsp;·&nbsp; AI/인프라</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 워치리스트 전략 5가지 ─── -->
+<div class="insight-card">
+  <div class="card-title">🔬 워치리스트 전략 분석 TOP 5</div>
+  <ul class="insight-list">
+    <li>
+      <div class="insight-num" style="background:#38a169">1</div>
+      <div class="insight-body">
+        <div class="insight-title">KODEX 2차전지산업 (68.2점) — SELL WATCH 매도 자금 1순위 편입 후보</div>
+        <div class="insight-desc">3M +53.7%의 강한 모멘텀. 전기차 수요 회복 + 배터리 가격 안정화 신호가 맞물려 국내 2차전지 ETF 중 가장 높은 종합점수. 로봇액티브 또는 AI테크TOP10 매도 발생 시 가장 먼저 편입 검토. 단, 2차전지는 변동성이 크므로 매수 시 분할(2~3회) 진입 권고.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#38a169">2</div>
+      <div class="insight-body">
+        <div class="insight-title">TIGER 코스닥150 (66.2점) — 코스닥글로벌과 중복 주의, 교체 후보로 활용</div>
+        <div class="insight-desc">3M +53.1%로 코스닥 지수 추세 강세. 현재 보유 중인 코스닥글로벌(461450)과 코스닥 지수 추종이라는 성격이 유사하므로 동시 보유는 중복 리스크. 코스닥글로벌이 기준 이하 성과(예: 15,400원 손절 발동)로 매도될 경우, 코스닥 비중을 이 종목으로 교체하는 대안으로 설정.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#e53e3e">3</div>
+      <div class="insight-body">
+        <div class="insight-title">TIGER 차이나CSI300 (61.1점) — 3M 수익률 1위이나 지정학 리스크 하드캡 10%</div>
+        <div class="insight-desc">3M +77.3%으로 전체 워치리스트 중 수익률 압도적 1위. 중국 경기 부양책(인프라·소비진작) 효과 반영. 단, 미·중 무역 갈등 재점화 리스크가 상존하므로 단일 종목 비중 10% 이하 제한. DC형 퇴직연금 특성상 지정학 리스크 자산은 제한적으로 편입. 편입 시 3,000~4,000만원 이내 소량.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#2b6cb0">4</div>
+      <div class="insight-body">
+        <div class="insight-title">TIGER 금융 (58.2점) — 금리 인하 수혜 방어적 대안, 모멘텀 관망</div>
+        <div class="insight-desc">3M +3.7%로 모멘텀은 약하지만 종합점수(58.2점)가 안정적. 금리 인하 사이클에서 은행·증권 순이자마진(NIM) 개선 기대. 공격적 성장 ETF(2차전지, 반도체) 비중 조정 시 방어적 포지션으로 편입 고려. 단기 진입보다 분기 말 포트폴리오 재조정 시 활용.</div>
+      </div>
+    </li>
+    <li>
+      <div class="insight-num" style="background:#805ad5">5</div>
+      <div class="insight-body">
+        <div class="insight-title">KODEX 반도체 (57.5점) vs KODEX AI전력 (68.2점 보유) — 섹터 중복 점검 필수</div>
+        <div class="insight-desc">3M +55.6%로 모멘텀 강세. 그러나 이미 보유 중인 PLUS 글로벌HBM(442580)이 반도체 섹터, KODEX AI전력(487240)이 AI 인프라로 관련 익스포저가 높음. 추가 편입 시 포트폴리오의 반도체 섹터 집중도가 과도해질 수 있음. 보유 SELL WATCH 종목 중 비반도체(S&P500 등) 매도 후 대안으로 검토.</div>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- ─── 최근 매매일지 ─── -->
+<div class="card">
+  <div class="card-title">📒 최근 매매일지</div>
+  <div class="trade-row">
+    <div style="min-width:70px;text-align:center;padding-top:2px">
+      <div style="font-size:11px;color:#888">2026-06-30</div>
+      <span class="trade-badge-sell">매도</span>
+    </div>
+    <div style="flex:1">
+      <div style="font-weight:700">KODEX 증권 (102970)</div>
+      <div style="font-size:12px;color:#555;margin-top:2px">
+        1,182주 × @22,243원 = <strong>₩26,291,475</strong>
+        &nbsp;|&nbsp; 실현손익 <span style="color:#38a169;font-weight:700">+₩11,977,455 (+83.7%)</span>
+      </div>
+      <div style="font-size:11px;color:#888;margin-top:2px">리밸런싱 — 모멘텀 약화 및 비중 축소</div>
+    </div>
+  </div>
+  <div class="trade-row">
+    <div style="min-width:70px;text-align:center;padding-top:2px">
+      <div style="font-size:11px;color:#888">2026-07-02</div>
+      <span class="trade-badge-buy">매수</span>
+    </div>
+    <div style="flex:1">
+      <div style="font-weight:700">KODEX 코스닥글로벌 (461450)</div>
+      <div style="font-size:12px;color:#555;margin-top:2px">
+        583주 × @17,135원 = <strong>₩9,989,705</strong>
+        &nbsp;|&nbsp; 현재가 ₩16,835 <span style="color:#e53e3e">(-1.75%)</span>
+      </div>
+      <div style="font-size:11px;color:#888;margin-top:2px">코스닥 지수 전략적 편입 — 분산 확대</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 알림 ─── -->
+<div class="card">
+  <div class="card-title">⚠️ 현재 알림</div>
+  <div class="alert-danger">
+    🔴 <strong>KODEX 로봇액티브(445290) SELL WATCH 진입</strong> — 23.2점. 모멘텀·수급 모두 0점. 매수가 ₩34,960 대비 현재 ₩32,370 (-7.4%). 4주 연속 유지 시 자동 매도 신호.
+  </div>
+  <div class="alert-danger">
+    🔴 <strong>KODEX AI테크TOP10(485540) SELL WATCH 진입</strong> — 31.6점. 모멘텀·수급 0점. +17.8% 수익 중이나 추세 이탈. 주간 점수 추이 모니터링.
+  </div>
+  <div class="alert-warn">
+    🟠 <strong>TIGER 미국S&P500(360750) SELL WATCH 진입</strong> — 45.3점. 매크로 점수(20점)가 방어하고 있으나 모멘텀·수급이 약함. 원화 강세 환경에서 해외지수 ETF 불리. 주시 필요.
+  </div>
+  <div class="alert-info">
+    🔵 <strong>시스템 정상 작동</strong> — 5팩터 스코어링 LIVE (수급 6/6 성공). Gmail+Telegram 알림 연결 완료. 평일 15:45 자동 실행 중.
+  </div>
+</div>
+
+<!-- ─── 풋터 ─── -->
+<div class="footer">
+  DC형 퇴직연금 ETF 투자 시스템 v2.1 &nbsp;|&nbsp; 2026-07-02 자동 생성<br>
+  📊 5팩터 스코어링: 모멘텀(25) + 수급(20) + 매크로(15~35) + 펀더멘탈(10~30) + 감성(10) = 100점<br>
+  🚨 본 리포트는 투자 참고 자료입니다. 최종 의사결정은 사용자가 직접 합니다.
+</div>
+
+</div>
+</body>
+</html>

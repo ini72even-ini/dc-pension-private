@@ -1,0 +1,114 @@
+  [HTTP-ERR] https://m.stock.naver.com/api/index/KOSPI/basic... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [HTTP-ERR] https://m.stock.naver.com/api/index/KOSDAQ/basic... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [HTTP-ERR] https://m.stock.naver.com/api/index/KRX100/basic... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [WARN] yfinance 미설치
+  [HTTP-ERR] https://m.stock.naver.com/api/forex/FX_USDKRW/basic... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [YF-ERR] USD/KRW: No module named 'yfinance'
+  [WARN] yfinance 미설치
+  [HTTP-ERR] https://api.stlouisfed.org/fred/series/observations?series_i... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [HTTP-ERR] https://api.stlouisfed.org/fred/series/observations?series_i... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [HTTP-ERR] https://api.stlouisfed.org/fred/series/observations?series_i... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [HTTP-ERR] https://ecos.bok.or.kr/api/StatisticSearch/74Q40RBM07OD1GTLW... → <urlopen error Tunnel connection failed: 403 Forbidden>
+  [TG-ERR] <urlopen error Tunnel connection failed: 403 Forbidden>
+  [GMAIL-ERR] [Errno -3] Temporary failure in name resolution
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  일일 포트폴리오 점검 (daily_report.py)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+══════════════════════════════════════════════════════════════
+  DC형 퇴직연금 — 일일 포트폴리오 점검
+  2026-07-06
+══════════════════════════════════════════════════════════════
+
+  [0/4] 시장 데이터 수집 (market_data_collector)...
+
+[1/6] 국내 지수 수집 중...
+  ⚠️  KOSPI: Naver 수집 실패 → pykrx 시도
+  ⚠️  KOSDAQ: Naver 수집 실패 → pykrx 시도
+  ⚠️  KRX100: Naver 수집 실패 → pykrx 시도
+
+[2/6] 환율 수집 중...
+  ❌ USD/KRW: 모든 소스 실패
+
+[3/6] 미국 지수 수집 중...
+
+[4/6] 원자재 수집 중...
+
+[5/6] ETF 종가 수집 중...
+  ❌ ETF 442580: 수집 실패
+  ❌ ETF 487240: 수집 실패
+  ❌ ETF 445290: 수집 실패
+  ❌ ETF 360750: 수집 실패
+  ❌ ETF 485540: 수집 실패
+  ❌ ETF 461450: 수집 실패
+  ❌ ETF 0177N0: 수집 실패
+
+[6/6] 거시 지표 수집 중...
+  ⚠️  US_10Y_YIELD: FRED 수집 실패
+  ⚠️  US_FED_FUNDS: FRED 수집 실패
+  ⚠️  US_CPI_YOY: FRED 수집 실패
+  ⚠️  KR_BASE_RATE: ECOS 수집 실패
+
+✅ market_snapshot.json 저장 완료 (성공률 0.0%)
+   경로: /sessions/nice-funny-heisenberg/mnt/퇴직연금투자전략/data/market_snapshot.json
+
+── 데이터 검증 시작 ──────────────────────────────
+  ❌ 검증 오류 8건:
+     [MISSING] KOSPI 지수 = None
+     [MISSING] KOSDAQ 지수 = None
+     [MISSING] USD/KRW 환율 = None
+     [MISSING] S&P500 = None
+     [MISSING] NASDAQ = None
+     [MISSING] VIX = None
+     [MISSING] 한국 기준금리(%) = None
+     [MISSING] 미국 10년물 금리(%) = None
+  💾 validated_market_data.json 저장 완료 (valid=False)
+       시장 데이터 준비 완료 (성공률 —%)
+
+  [1/4] 보유 포트폴리오 5팩터 점검...
+  [포트폴리오 점검] 모멘텀 수집 중...
+  [포트폴리오 점검] 수급 LIVE: 0/6
+  📐 펀더멘탈 — 국내지수 ETF 1개 (pykrx 지수 PER)
+  📐 펀더멘탈 — 해외지수 ETF 1개 (yfinance PER)
+  📐 펀더멘탈 — 해외테마 ETF 2개 (상대강도·컨센서스)
+  [매크로] FRED/ECOS 데이터 수집 중...
+  [FRED] FRED_API_KEY 미설정 — 중립 매크로 스코어 적용
+  [ECOS] ECOS_API_KEY 미설정 — 한국 금리 중립 적용
+  [감성] NAVER_CLIENT_ID 미설정 — 중립 감성 스코어 적용
+  [442580] 총점=49.2  모멘텀=12.5  수급=10.0  매크로=6.8  펀더멘탈=15.0  감성=5.0
+  [487240] 총점=49.2  모멘텀=12.5  수급=10.0  매크로=6.8  펀더멘탈=15.0  감성=5.0
+  [445290] 총점=49.2  모멘텀=12.5  수급=10.0  매크로=6.8  펀더멘탈=15.0  감성=5.0
+  [461450] 총점=48.8  모멘텀=10.0  수급=7.5  매크로=11.2  펀더멘탈=15.0  감성=5.0
+  [360750] 총점=47.8  모멘텀=7.5  수급=5.0  매크로=20.2  펀더멘탈=10.0  감성=5.0
+  [485540] 총점=49.2  모멘텀=12.5  수급=10.0  매크로=6.8  펀더멘탈=15.0  감성=5.0
+
+  [2/4] 현재가 조회 (pykrx)...
+       현재가 조회 성공: 0/6개
+
+  [3/4] 워치리스트 스크리너 실행...
+  📊 모멘텀 데이터 수집 중... (34개)
+  💰 수급 데이터 수집 중... (모멘텀 OHLCV 재사용)
+     수급 LIVE: 0/34개
+  📐 펀더멘탈 — 국내지수 ETF 7개 (pykrx 지수 PER)
+  📐 펀더멘탈 — 국내 ETF 8개 (pykrx ROE·PER)
+  📐 펀더멘탈 — 해외지수 ETF 11개 (yfinance PER)
+  📐 펀더멘탈 — 해외테마 ETF 5개 (상대강도·컨센서스)
+  [매크로] 캐시 사용 (당일 데이터)
+  🌐 매크로 팩터 수집 완료
+  [감성] 캐시 사용 (당일 데이터)
+  📰 감성 팩터 수집 완료
+       상위 후보: 6개
+       watchlist.json candidates 저장 완료
+
+  ✅ 리포트 저장: /sessions/nice-funny-heisenberg/mnt/퇴직연금투자전략/pipeline/../data/daily_reports/daily_20260706.html
+  ✅ 최신본 저장: /sessions/nice-funny-heisenberg/mnt/퇴직연금투자전략/pipeline/../data/daily_report_latest.html
+
+  ─ 알림 ──────────────────────────────────────────
+  📉 PLUS 글로벌AI반도체(HBM)(442580) 모니터링 전환 — 점수 49.2점 (48~55점대)
+  📉 KODEX AI전력핵심설비(487240) 모니터링 전환 — 점수 49.2점 (48~55점대)
+  ⚠️  TIGER 미국S&P500(360750) 매도 검토 진입 — 점수 47.8점 (45~47점대)
+
+  완료.
+
+  ✅ 일일 점검 리포트 완료

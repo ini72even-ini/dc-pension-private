@@ -1,0 +1,32 @@
+{
+  "_주석": "이 파일에 Gmail 앱 비밀번호와 Telegram 봇 정보를 입력하세요. 설정 방법은 NOTIFY_설정가이드.md 참조.",
+
+  "gmail": {
+    "enabled": true,
+    "sender_email": "ini72even@gmail.com",
+  "app_password": "gztq pmvo ojyl nmku",
+    "recipients": ["ini72even@gmail.com"],
+    "subject_prefix": "[퇴직연금]"
+  },
+
+  "telegram": {
+    "enabled": true,
+    "bot_token": "8707146994:AAEsgPfpXcmSKLy2K5_LhgFGNypBXrlFDZc",
+    "chat_id": "195723207"
+  },
+
+  "notify": {
+    "on_success": true,
+    "on_error": true,
+    "include_order_sheet": true,
+    "morning_label": "🌅 장 시작 전",
+    "afternoon_label": "📈 장 마감 후"
+  },
+
+  "gdrive": {
+    "enabled": true,
+    "folder_id": "1QTRN7OrQKvHp2Zw2qS1T6mI1-32HMvyt",
+    "folder_name": "DC 퇴직연금 ETF 리포트",
+    "note": "Google Drive MCP로 자동 업로드. Claude 스케줄 태스크가 처리함"
+  }
+}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC형 퇴직연금 전략 리포트 — 2026-07-15</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;padding:20px;max-width:1100px;margin:0 auto;line-height:1.6}
+h1{font-size:1.5em;color:#f8fafc;margin-bottom:4px}
+h2{font-size:1.05em;color:#94a3b8;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #1e293b}
+h3{font-size:0.9em;color:#64748b;font-weight:600;margin-bottom:8px}
+.section{background:#131c2e;border:1px solid #1e293b;border-radius:10px;padding:20px;margin-bottom:16px}
+.section.warn{border-color:#92400e;background:#1a110200}
+.section.danger{border-color:#7f1d1d;background:#1a000000}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:#0f172a;border-radius:8px;padding:14px;text-align:center}
+.kpi .val{font-size:1.6em;font-weight:700;color:#f8fafc}
+.kpi .sub{font-size:0.72em;color:#64748b;margin-top:2px}
+.kpi .good{color:#22c55e} .kpi .warn{color:#f97316} .kpi .danger{color:#ef4444}
+table{width:100%;border-collapse:collapse;font-size:0.85em}
+th{text-align:left;font-size:0.72em;font-weight:600;color:#64748b;letter-spacing:.06em;padding:8px;border-bottom:1px solid #1e293b}
+td{padding:8px;border-bottom:1px solid #0f172a;vertical-align:middle}
+tr:hover{background:rgba(255,255,255,0.02)}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:0.75em;font-weight:700}
+.badge-sell{background:#1a0000;color:#ef4444}
+.badge-watch{background:#1c0a00;color:#f97316}
+.badge-monitor{background:#1c1200;color:#d97706}
+.badge-hold{background:#001a08;color:#22c55e}
+.order-sell{background:#1a050520;border-left:3px solid #ef4444;padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:8px}
+.order-buy{background:#00200820;border-left:3px solid #22c55e;padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:8px}
+.progress-bar{background:#1e293b;border-radius:4px;height:8px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:4px;transition:width .3s}
+.tag{display:inline-block;background:#1e293b;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:0.75em;margin:2px}
+.agent-box{background:#0f172a;border-radius:8px;padding:12px;margin-bottom:8px;border-left:3px solid #334155}
+.overlap-warn{background:#2d1b0020;border:1px solid #7c2d12;border-radius:6px;padding:10px;margin-bottom:6px;font-size:0.82em}
+footer{text-align:center;color:#334155;font-size:0.75em;margin-top:20px;padding-top:12px;border-top:1px solid #1e293b}
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<div style="margin-bottom:20px">
+  <h1>📊 DC형 퇴직연금 전략 리포트</h1>
+  <div style="color:#64748b;font-size:0.82em">2026-07-15 · 장 마감 후 자동 생성 · 5-Agent 위원회 분석</div>
+</div>
+
+<!-- VIX 배너: 데이터 없음 -->
+<div style="background:#1e293b;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:0.82em;color:#94a3b8;border-left:3px solid #334155">
+  ⚪ 시장 지수 (KOSPI/VIX/USD·KRW) — 현재 세션에서 실시간 수집 불가. 포트폴리오 평가액·ETF 스코어는 캐시 가격 기준 정상 산출.
+</div>
+
+<!-- ① 포트폴리오 KPI -->
+<div class="section">
+  <h2>① 포트폴리오 현황</h2>
+  <div class="grid-3">
+    <div class="kpi">
+      <div class="val">₩313,204,651</div>
+      <div class="sub">총 적립금</div>
+    </div>
+    <div class="kpi">
+      <div class="val good">+41.3%</div>
+      <div class="sub">총 수익률 (9114만원)</div>
+    </div>
+    <div class="kpi">
+      <div class="val warn">68.8%</div>
+      <div class="sub">위험자산 비중 (한도 70%)</div>
+    </div>
+  </div>
+  <div style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;font-size:0.78em;color:#94a3b8;margin-bottom:4px">
+      <span>위험자산 68.8%</span><span>한도 70% (여유 1.2%p)</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width:98.3%;background:#f97316"></div>
+    </div>
+    <div style="font-size:0.75em;color:#f97316;margin-top:6px">🟠 한도 임박 — 신규 위험자산 매수 금지 (추가 가능 ≈ 382만원)</div>
+  </div>
+</div>
+
+<!-- ② 매크로 레짐 -->
+<div class="section">
+  <h2>② 매크로 레짐 분석 <small style="color:#334155;font-weight:400">(달리오 에이전트)</small></h2>
+  <div style="background:#0f172a;border-radius:8px;padding:14px;margin-bottom:12px">
+    <div style="font-size:0.95em;font-weight:700;color:#f8fafc;margin-bottom:6px">📈 성장↑ × 인플레↓ (골디락스 전환 초입)</div>
+    <div style="font-size:0.85em;color:#94a3b8">미국 기준금리 4.5%로 하락 전환 중. 달러/원 1,548원의 강달러 환경. 한국 기준금리 2.75%. KOSPI 상승추세 유지 중으로 위험자산 선호 국면이나 고환율 리스크 공존.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>✅ 유리한 자산군</h3>
+      <span class="tag">🟢 미국 주식 ETF (환차익 포함)</span><span class="tag">🟢 글로벌 테크</span><span class="tag">🟢 단기 국채</span>
+    </div>
+    <div>
+      <h3>⚠️ 불리한 자산군</h3>
+      <span class="tag">🔴 원화 채권</span><span class="tag">🔴 내수 소비재</span>
+    </div>
+  </div>
+  <div class="agent-box" style="margin-top:12px;border-left-color:#3b82f6">
+    <div style="font-size:0.78em;color:#64748b;margin-bottom:4px">🤖 매크로 에이전트 판단</div>
+    <div style="font-size:0.85em">현재 금리인하 전환 + 강달러 국면은 미국 자산 보유에 유리합니다. 위험자산 68.78%로 한도 70%까지 1.2%p 여유가 있습니다. 기존 미국 ETF 비중을 유지하고 국내 테마 ETF의 모멘텀을 모니터링해야 합니다.</div>
+  </div>
+  <div style="font-size:0.78em;color:#f97316;margin-top:8px">⚠️ 핵심 우려: 강달러(1,548원) 지속 시 수입 물가 상승으로 국내 금리 인하 지연 가능</div>
+</div>
+
+<!-- ③ ETF 종목별 스코어 -->
+<div class="section">
+  <h2>③ 보유 ETF 5-팩터 스코어 <small style="color:#334155;font-weight:400">(리스크 에이전트)</small></h2>
+  <table>
+    <tr>
+      <th>종목</th><th>종합점수</th><th>신호</th><th style="text-align:right">수익률</th>
+      <th>모멘텀</th><th>수급</th><th>펀더멘탈</th><th>매크로</th><th>감성</th>
+    </tr>
+    <tr>
+      <td><div style="font-weight:600">TIGER 미국S&P500</div><div style="font-size:0.72em;color:#64748b">360750</div></td>
+      <td><span style="font-weight:700;color:#f97316">47.8pt</span></td>
+      <td><span class="badge" style="background:#1c0a00;color:#f97316">🔶 SELL_WATCH</span></td>
+      <td style="text-align:right;color:#22c55e">+41.7%</td>
+      <td>8</td>
+      <td>5</td>
+      <td>10</td>
+      <td>20.2</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td><div style="font-weight:600">KODEX 코스닥글로벌</div><div style="font-size:0.72em;color:#64748b">461450</div></td>
+      <td><span style="font-weight:700;color:#d97706">48.8pt</span></td>
+      <td><span class="badge" style="background:#1c1200;color:#d97706">⚠️ MONITOR</span></td>
+      <td style="text-align:right;color:#ef4444">-1.6%</td>
+      <td>10</td>
+      <td>8</td>
+      <td>15</td>
+      <td>11.2</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td><div style="font-weight:600">PLUS 글로벌AI반도체(HBM)</div><div style="font-size:0.72em;color:#64748b">442580</div></td>
+      <td><span style="font-weight:700;color:#d97706">49.2pt</span></td>
+      <td><span class="badge" style="background:#1c1200;color:#d97706">⚠️ MONITOR</span></td>
+      <td style="text-align:right;color:#22c55e">+142.8%</td>
+      <td>12</td>
+      <td>10</td>
+      <td>15</td>
+      <td>6.8</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td><div style="font-weight:600">KODEX AI전력핵심설비</div><div style="font-size:0.72em;color:#64748b">487240</div></td>
+      <td><span style="font-weight:700;color:#d97706">49.2pt</span></td>
+      <td><span class="badge" style="background:#1c1200;color:#d97706">⚠️ MONITOR</span></td>
+      <td style="text-align:right;color:#22c55e">+128.1%</td>
+      <td>12</td>
+      <td>10</td>
+      <td>15</td>
+      <td>6.8</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td><div style="font-weight:600">KODEX 로봇액티브</div><div style="font-size:0.72em;color:#64748b">445290</div></td>
+      <td><span style="font-weight:700;color:#d97706">49.2pt</span></td>
+      <td><span class="badge" style="background:#1c1200;color:#d97706">⚠️ MONITOR</span></td>
+      <td style="text-align:right;color:#22c55e">+38.1%</td>
+      <td>12</td>
+      <td>10</td>
+      <td>15</td>
+      <td>6.8</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td><div style="font-weight:600">KODEX AI테크TOP10</div><div style="font-size:0.72em;color:#64748b">485540</div></td>
+      <td><span style="font-weight:700;color:#d97706">49.2pt</span></td>
+      <td><span class="badge" style="background:#1c1200;color:#d97706">⚠️ MONITOR</span></td>
+      <td style="text-align:right;color:#22c55e">+16.5%</td>
+      <td>12</td>
+      <td>10</td>
+      <td>15</td>
+      <td>6.8</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td><div style="font-weight:600">TIGER 200 건설</div><div style="font-size:0.72em;color:#64748b">139220</div></td>
+      <td><span style="font-weight:700;color:#d97706">54.5pt</span></td>
+      <td><span class="badge" style="background:#1c1200;color:#d97706">⚠️ MONITOR</span></td>
+      <td style="text-align:right;color:#ef4444">+0.0%</td>
+      <td>12</td>
+      <td>10</td>
+      <td>15</td>
+      <td>12.0</td>
+      <td>5</td>
+    </tr>
+  </table>
+  <div style="margin-top:10px;font-size:0.75em;color:#64748b">
+    ✅ HOLD ≥55pt &nbsp;⚠️ MONITOR 48~54pt &nbsp;🔶 SELL_WATCH &lt;48pt (4주 미만) &nbsp;🔴 SELL &lt;45pt × 4주 연속
+  </div>
+</div>
+
+<!-- ④ ETF 구조 분석 -->
+<div class="section warn">
+  <h2>④ ETF 구조·집중도 분석 <small style="color:#334155;font-weight:400">(스웬슨 에이전트)</small></h2>
+  <div class="grid-2">
+    <div>
+      <h3>테마 집중도</h3>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:0.8em;margin-bottom:3px">
+          <span>AI·반도체·기술</span><span style="color:#f97316;font-weight:700">45.2%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:45%;background:#f97316"></div>
+        </div>
+        <div style="font-size:0.72em;color:#64748b;margin-top:3px">스웬슨 권장: 단일 테마 ≤25%</div>
+      </div>
+      <h3 style="margin-top:12px">⚠️ 집중 포지션</h3>
+      <div style="font-size:0.82em;color:#f97316;margin-bottom:3px">• PLUS 글로벌HBM반도체 (수익률 +143%, 비중 23.2%)</div><div style="font-size:0.82em;color:#f97316;margin-bottom:3px">• KODEX AI전력핵심설비 (수익률 +128%, 비중 14.6%)</div>
+    </div>
+    <div>
+      <h3>📭 부재 자산군</h3>
+      <span class="tag" style="color:#f97316">❌ 원자재/에너지</span><span class="tag" style="color:#f97316">❌ 리츠(부동산)</span><span class="tag" style="color:#f97316">❌ 인도·신흥국</span><span class="tag" style="color:#f97316">❌ 글로벌 채권</span>
+      <h3 style="margin-top:12px">📌 종목 중복도 (Look-through)</h3>
+      <div class="overlap-warn">
+        <div style="color:#ef4444;font-weight:700">PLUS 글로벌HBM반도체 ↔ KODEX 미국AI테크TOP10: 42.3% 중복</div>
+        <div style="color:#94a3b8;margin-top:3px">Micron Technology Inc, Advanced Micro Devices Inc, Broadcom Inc</div>
+      </div>
+      <div class="overlap-warn">
+        <div style="color:#ef4444;font-weight:700">KODEX 삼성전자SK하이닉스채권혼합50 ↔ KODEX 로봇액티브: 18.7% 중복</div>
+        <div style="color:#94a3b8;margin-top:3px">삼성전자, Sk하이닉스</div>
+      </div>
+      <div class="overlap-warn">
+        <div style="color:#ef4444;font-weight:700">PLUS 글로벌HBM반도체 ↔ TIGER 미국S&P500: 12.8% 중복</div>
+        <div style="color:#94a3b8;margin-top:3px">Nvidia Corp, Broadcom Inc, Micron Technology Inc</div>
+      </div>
+    </div>
+  </div>
+  <div class="agent-box" style="margin-top:12px;border-left-color:#f97316">
+    <div style="font-size:0.78em;color:#64748b;margin-bottom:4px">🤖 ETF구조 에이전트 판단</div>
+    <div style="font-size:0.85em">포트폴리오의 45.2%가 AI·반도체·기술 테마에 집중되어 있어 스웬슨 기준의 진정한 분산과는 거리가 멉니다. PLUS 글로벌HBM반도체 (수익률 +143%, 비중 23.2%)  KODEX AI전력핵심설비 (수익률 +128%, 비중 14.6%). 일부 차익 실현 후 원자재·글로벌 배당 등 상관관계가 낮은 자산군으로 분산할 것을 권고합니다.</div>
+  </div>
+</div>
+
+<!-- ⑤ 리밸런싱 주문서 -->
+<div class="section">
+  <h2>⑤ 리밸런싱 주문서 <small style="color:#334155;font-weight:400">(퀀트 엔진 · 위험자산 65% 목표)</small></h2>
+  <div class="order-sell">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><span style="color:#ef4444;font-weight:700">🔴 매도</span> &nbsp;<strong>PLUS 글로벌HBM반도체</strong> <span style="color:#64748b;font-size:0.8em">(442580)</span></div>
+      <div style="font-weight:700;color:#ef4444">69주 = 1011만원</div>
+    </div>
+    <div style="font-size:0.78em;color:#94a3b8;margin-top:4px">
+      현재 23.2% (7280만원) → 목표 20.0% &nbsp;·&nbsp; 현재가 146,480원
+    </div>
+  </div>
+  <div class="order-sell">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><span style="color:#ef4444;font-weight:700">🔴 매도</span> &nbsp;<strong>KODEX AI전력핵심설비</strong> <span style="color:#64748b;font-size:0.8em">(487240)</span></div>
+      <div style="font-weight:700;color:#ef4444">176주 = 756만원</div>
+    </div>
+    <div style="font-size:0.78em;color:#94a3b8;margin-top:4px">
+      현재 14.5% (4557만원) → 목표 12.1% &nbsp;·&nbsp; 현재가 42,960원
+    </div>
+  </div>
+  <div class="order-sell">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><span style="color:#ef4444;font-weight:700">🔴 매도</span> &nbsp;<strong>KODEX 미국AI테크TOP10</strong> <span style="color:#64748b;font-size:0.8em">(485540)</span></div>
+      <div style="font-weight:700;color:#ef4444">237주 = 385만원</div>
+    </div>
+    <div style="font-size:0.78em;color:#94a3b8;margin-top:4px">
+      현재 7.4% (2329만원) → 목표 6.2% &nbsp;·&nbsp; 현재가 16,250원
+    </div>
+  </div>
+  <div class="order-buy">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><span style="color:#22c55e;font-weight:700">🟢 매수</span> &nbsp;<strong>KODEX 삼성전자SK하이닉스채권혼합50</strong> <span style="color:#64748b;font-size:0.8em">(0177N0)</span></div>
+      <div style="font-weight:700;color:#22c55e">1,304주 = 2161만원</div>
+    </div>
+    <div style="font-size:0.78em;color:#94a3b8;margin-top:4px">
+      현재 11.0% (3451만원) → 목표 17.9% &nbsp;·&nbsp; 현재가 16,570원
+    </div>
+  </div>
+  <div style="margin-top:12px;padding:10px;background:#0f172a;border-radius:6px;font-size:0.8em;color:#94a3b8">
+    <div style="font-weight:700;color:#f8fafc;margin-bottom:6px">📋 DC 제약 조건</div><div>❌ 레버리지·인버스 ETF 매수</div><div>❌ 해외 직상장 ETF 매수</div><div>❌ 위험자산 신규 종목 추가</div>
+  </div>
+</div>
+
+<!-- ⑥ 준법 점검 -->
+<div class="section">
+  <h2>⑥ 준법 점검 <small style="color:#334155;font-weight:400">(컴플라이언스 에이전트)</small></h2>
+  <div class="grid-2">
+    <div>
+      <h3>위험자산 한도</h3>
+      <table>
+        <tr><td style="color:#64748b">현재 비중</td><td style="font-weight:700">68.78%</td></tr>
+        <tr><td style="color:#64748b">법적 한도</td><td>70%</td></tr>
+        <tr><td style="color:#64748b">여유</td><td style="color:#f97316;font-weight:700">1.22%p</td></tr>
+        <tr><td style="color:#64748b">추가매수 한도</td><td>382만원</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>수수료 이슈</h3>
+      <div style="font-size:0.82em;color:#94a3b8">PLUS 글로벌HBM반도체(0.45%), KODEX 로봇액티브(0.40%) 수수료가 상대적으로 높음. TIGER 미국S&P500(0.07%)과 비교하면 장기 비용 차이가 큼.</div>
+      <div style="margin-top:10px;font-size:0.82em;color:#f97316;font-weight:600">신규 ETF 매수 금지. 기존 보유 조정(일부 매도 → 안전자산 이동)만 가능.</div>
+    </div>
+  </div>
+  <div class="agent-box" style="margin-top:12px;border-left-color:#22c55e">
+    <div style="font-size:0.78em;color:#64748b;margin-bottom:4px">🤖 준법 에이전트 판단</div>
+    <div style="font-size:0.85em">레버리지·인버스 보유 없어 상품 적격성은 이상 없습니다. 단, 위험자산 69.7%는 한도 70%까지 0.3%p 여유로 사실상 신규 매수 불가 상태입니다. 리밸런싱은 고수익 ETF 일부 매도 → 안전자산 보강 방향으로만 진행해야 합니다.</div>
+  </div>
+</div>
+
+<!-- ⑦ Look-through 주요 노출 -->
+<div class="section">
+  <h2>⑦ Look-through 주요 종목 노출</h2>
+  <table>
+    <tr><th>종목</th><th style="text-align:right">포트폴리오 비중</th></tr>
+    <tr>
+      <td>NVIDIA Corp</td>
+      <td style="text-align:right;font-weight:600">4.69%</td>
+    </tr>
+    <tr>
+      <td>삼성전자</td>
+      <td style="text-align:right;font-weight:600">3.51%</td>
+    </tr>
+    <tr>
+      <td>SK하이닉스</td>
+      <td style="text-align:right;font-weight:600">3.20%</td>
+    </tr>
+    <tr>
+      <td>효성중공업</td>
+      <td style="text-align:right;font-weight:600">3.05%</td>
+    </tr>
+    <tr>
+      <td>LS ELECTRIC</td>
+      <td style="text-align:right;font-weight:600">2.98%</td>
+    </tr>
+    <tr>
+      <td>Micron Technology Inc</td>
+      <td style="text-align:right;font-weight:600">2.82%</td>
+    </tr>
+    <tr>
+      <td>HD현대일렉트릭</td>
+      <td style="text-align:right;font-weight:600">2.71%</td>
+    </tr>
+    <tr>
+      <td>Advanced Micro Devices Inc</td>
+      <td style="text-align:right;font-weight:600">2.48%</td>
+    </tr>
+    <tr>
+      <td>Broadcom Inc</td>
+      <td style="text-align:right;font-weight:600">2.47%</td>
+    </tr>
+    <tr>
+      <td>국고채권03375-3103(26-3)</td>
+      <td style="text-align:right;font-weight:600">2.21%</td>
+    </tr>
+    <tr>
+      <td>Taiwan Semiconductor Manufacturing Co Ltd ADR</td>
+      <td style="text-align:right;font-weight:600">2.18%</td>
+    </tr>
+    <tr>
+      <td>Intel Corp</td>
+      <td style="text-align:right;font-weight:600">2.14%</td>
+    </tr>
+  </table>
+  <div style="font-size:0.75em;color:#64748b;margin-top:8px">ETF 구성종목 look-through 기준 | 개별 종목 비중 = ETF 비중 × 종목 편입 비중</div>
+</div>
+
+<!-- ⑧ 전략 종합 -->
+<div class="section" style="border-color:#3b82f6">
+  <h2>⑧ 5-Agent 위원회 전략 종합</h2>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px">
+    <div style="background:#0f172a;border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:1.3em">📈</div>
+      <div style="font-weight:700;font-size:0.85em;margin-top:4px">매크로</div>
+      <div style="font-size:0.7em;color:#64748b">달리오</div>
+      <div style="margin-top:8px;font-size:0.78em;color:#ef4444;font-weight:700">DECREASE</div>
+    </div>
+    <div style="background:#0f172a;border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:1.3em">🏛️</div>
+      <div style="font-weight:700;font-size:0.85em;margin-top:4px">ETF구조</div>
+      <div style="font-size:0.7em;color:#64748b">스웬슨</div>
+      <div style="margin-top:8px;font-size:0.78em;color:#ef4444;font-weight:700">REDUCE</div>
+    </div>
+    <div style="background:#0f172a;border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:1.3em">⚖️</div>
+      <div style="font-weight:700;font-size:0.85em;margin-top:4px">준법</div>
+      <div style="font-size:0.7em;color:#64748b">컴플라이언스</div>
+      <div style="margin-top:8px;font-size:0.78em;color:#22c55e;font-weight:700">HOLD</div>
+    </div>
+    <div style="background:#0f172a;border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:1.3em">⚡</div>
+      <div style="font-weight:700;font-size:0.85em;margin-top:4px">리스크</div>
+      <div style="font-size:0.7em;color:#64748b">모멘텀</div>
+      <div style="margin-top:8px;font-size:0.78em;color:#f97316;font-weight:700">MONITOR</div>
+    </div>
+    <div style="background:#0f172a;border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:1.3em">💎</div>
+      <div style="font-weight:700;font-size:0.85em;margin-top:4px">밸류</div>
+      <div style="font-size:0.7em;color:#64748b">가치</div>
+      <div style="margin-top:8px;font-size:0.78em;color:#22c55e;font-weight:700">HOLD</div>
+    </div>
+  </div>
+  
+  <div style="background:#0f1a2e;border:1px solid #1e40af;border-radius:8px;padding:16px">
+    <div style="font-weight:700;color:#93c5fd;margin-bottom:8px">📋 오늘의 투자 전략 결론</div>
+    <div style="font-size:0.88em;line-height:1.8">
+      <div>① <strong>신규 위험자산 매수 금지</strong> — 위험자산 68.78%로 한도(70%)까지 1.22%p 여유. 사실상 신규 매수 불가.</div>
+      <div>② <strong>TIGER 미국S&P500(47.8pt) SELL_WATCH 진입</strong> — 4주 연속 45pt 미만 시 SELL 신호. 모멘텀·수급 약화.</div>
+      <div>③ <strong>AI·반도체 테마 45.2% 집중 — 분산 필요</strong> — HBM반도체(+143%)·AI전력(+128%) 차익 실현 후 채권혼합형 보강 검토.</div>
+      <div>④ <strong>KODEX 코스닥글로벌(-1.6%) 손실 종목 모니터링</strong> — 유일한 손실 종목. 3개월 모멘텀 회복 여부 주시.</div>
+      <div>⑤ <strong>TIGER 200 건설(54.5pt · +0%) 유효성 검토 필요</strong> — 매수 직후 수익률 0%. 건설 섹터 모멘텀 확인 필요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 리밸런싱 시나리오 요약 -->
+<div class="section">
+  <h2>⑨ 퀀트 엔진 리밸런싱 시나리오 (위험자산 65% 목표)</h2>
+  <div class="grid-2">
+    <div>
+      <h3>매도 (총 2152만원)</h3><div style="font-size:0.82em;margin-bottom:6px">🔴 <strong>PLUS 글로벌HBM반도체</strong> 69주 (23.2%→20.0%)</div><div style="font-size:0.82em;margin-bottom:6px">🔴 <strong>KODEX AI전력핵심설비</strong> 176주 (14.5%→12.1%)</div><div style="font-size:0.82em;margin-bottom:6px">🔴 <strong>KODEX 미국AI테크TOP10</strong> 237주 (7.4%→6.2%)</div>
+    </div>
+    <div>
+      <h3>매수 (총 2161만원)</h3><div style="font-size:0.82em;margin-bottom:6px">🟢 <strong>KODEX 삼성전자SK하이닉스채권혼합50</strong> 1,304주 (11.0%→17.9%)</div>
+    </div>
+  </div>
+  <div style="font-size:0.78em;color:#64748b;margin-top:10px;padding:8px;background:#0f172a;border-radius:6px">
+    📌 리밸런싱 후 예상: 위험자산 ≈63.1% / AI·반도체 테마 ≈40% / 안전자산 ≈36.9%<br>
+    ⚠️ 상기 수량은 캐시 가격(2026-07-15 17:11:51) 기준. 실제 주문 시 당일 호가 재확인 필요.
+  </div>
+</div>
+
+<footer>
+  DC형 퇴직연금 ETF 투자 시스템 · 자동 생성 · 2026-07-15 17:14<br>
+  5-Agent 위원회: 매크로(달리오) · ETF구조(스웬슨) · 준법 · 리스크(모멘텀) · 밸류<br>
+  🚨 본 리포트는 투자 참고 자료이며, 최종 의사결정은 사용자가 직접 합니다.
+</footer>
+</body>
+</html>

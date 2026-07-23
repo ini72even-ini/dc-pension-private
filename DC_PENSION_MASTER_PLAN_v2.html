@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a1a; font-size: 13px; }
+  .page { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+  /* ── 헤더 ── */
+  .header { background: linear-gradient(135deg, #1a237e, #283593); border-radius: 14px; padding: 22px 28px; color: white; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .header p  { font-size: 12px; opacity: 0.7; }
+  .header-meta { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .meta-chip { background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; }
+  .meta-chip.red { background: rgba(239,83,80,0.35); }
+  .meta-chip.green { background: rgba(102,187,106,0.35); }
+
+  /* ── 섹션 제목 ── */
+  .section-title { font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px; display: flex; align-items: center; gap: 6px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: #e0e0e0; }
+
+  /* ── 범례 ── */
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-done   { background: #43a047; }
+  .dot-new    { background: #1e88e5; }
+  .dot-miss   { background: #ef5350; }
+  .dot-plan   { background: #fb8c00; }
+
+  /* ── 아키텍처 레이어 ── */
+  .arch-grid { display: grid; gap: 3px; margin-bottom: 20px; }
+  .layer-box {
+    border-radius: 10px; padding: 12px 16px; border-left: 5px solid;
+    display: grid; grid-template-columns: 200px 1fr; gap: 12px; align-items: start;
+    position: relative;
+  }
+  .layer-label { font-size: 11px; font-weight: 800; }
+  .layer-sub   { font-size: 10px; opacity: 0.7; margin-top: 2px; }
+  .layer-modules { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mod {
+    border-radius: 6px; padding: 3px 8px; font-size: 10px; font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .mod-done  { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+  .mod-new   { background: #e3f2fd; color: #1565c0; border-color: #90caf9; }
+  .mod-miss  { background: #ffebee; color: #c62828; border-color: #ef9a9a; }
+  .mod-plan  { background: #fff3e0; color: #e65100; border-color: #ffcc80; }
+
+  .lyr0 { background: #e8f4fd; border-color: #1e88e5; }
+  .lyr1 { background: #f3e5f5; border-color: #8e24aa; }
+  .lyr2 { background: #e8f5e9; border-color: #43a047; }
+  .lyr3 { background: #fff8e1; border-color: #f9a825; }
+  .lyr4 { background: #fce4ec; border-color: #e91e63; }
+  .lyr5 { background: #e0f7fa; border-color: #00838f; }
+  .lyr6 { background: #ede7f6; border-color: #5e35b1; }
+  .lyrMCP { background: #e8eaf6; border-color: #3949ab; }
+
+  .arrow { text-align: center; font-size: 14px; color: #999; line-height: 20px; }
+
+  /* ── 5인 위원회 ── */
+  .committee-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+  .agent {
+    background: white; border-radius: 8px; padding: 8px 6px;
+    text-align: center; border: 1px solid #e0e0e0;
+  }
+  .agent-icon { font-size: 18px; }
+  .agent-name { font-size: 10px; font-weight: 700; margin-top: 3px; }
+  .agent-role { font-size: 9px; color: #888; margin-top: 1px; line-height: 1.3; }
+  .lead-bar {
+    background: #fff9e6; border: 2px solid #ffc107; border-radius: 8px;
+    padding: 7px 12px; text-align: center; font-size: 11px; font-weight: 700; color: #856404; margin-top: 6px;
+  }
+
+  /* ── 비교 테이블 ── */
+  .compare-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .compare-table th { background: #1a237e; color: white; font-size: 11px; padding: 9px 12px; text-align: left; }
+  .compare-table td { font-size: 11px; padding: 8px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #fafafa; }
+  .status-done { color: #2e7d32; font-weight: 700; }
+  .status-miss { color: #c62828; font-weight: 700; }
+  .status-new  { color: #1565c0; font-weight: 700; }
+  .status-plan { color: #e65100; font-weight: 700; }
+
+  /* ── 로드맵 ── */
+  .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+  .phase {
+    border-radius: 10px; padding: 13px; border: 1px solid #e0e0e0; background: white;
+  }
+  .phase-badge {
+    display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+    font-size: 11px; font-weight: 700; text-align: center; line-height: 22px; margin-bottom: 7px;
+  }
+  .phase-name { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .phase-period { font-size: 10px; color: #888; margin-bottom: 7px; }
+  .phase-item { font-size: 10px; line-height: 1.7; display: flex; gap: 4px; align-items: flex-start; }
+  .phase-item .ci { flex-shrink: 0; }
+
+  .ph0 .phase-badge { background: #c8e6c9; color: #1b5e20; }
+  .ph0 { border-color: #66bb6a; }
+  .ph1 .phase-badge { background: #bbdefb; color: #0d47a1; }
+  .ph1 { border-color: #42a5f5; }
+  .ph2 .phase-badge { background: #ffe0b2; color: #bf360c; }
+  .ph2 { border-color: #ffa726; }
+  .ph3 .phase-badge { background: #e1bee7; color: #4a148c; }
+  .ph3 { border-color: #ab47bc; }
+
+  /* ── 통계 바 ── */
+  .stat-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+  .stat-item { background: white; border-radius: 10px; padding: 14px; text-align: center; border: 1px solid #e8e8e8; }
+  .stat-num { font-size: 28px; font-weight: 800; }
+  .stat-label { font-size: 10px; color: #888; margin-top: 2px; }
+  .stat-num.green { color: #43a047; }
+  .stat-num.blue  { color: #1e88e5; }
+  .stat-num.red   { color: #ef5350; }
+  .stat-num.orange { color: #fb8c00; }
+
+  /* ── 목표 ── */
+  .goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .goal-item {
+    background: linear-gradient(135deg, #1a237e11, #1a237e22);
+    border: 1px solid #1a237e33; border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .goal-icon { font-size: 24px; margin-bottom: 6px; }
+  .goal-title { font-size: 12px; font-weight: 700; }
+  .goal-sub { font-size: 10px; color: #666; margin-top: 3px; }
+  .goal-status { font-size: 10px; font-weight: 700; margin-top: 6px; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+  .gs-done { background: #e8f5e9; color: #2e7d32; }
+  .gs-wip  { background: #fff3e0; color: #e65100; }
+  .gs-plan { background: #fce4ec; color: #c62828; }
+
+  .note { background: #fff8e1; border: 1px solid #ffd54f; border-radius: 8px; padding: 10px 14px; font-size: 11px; color: #5d4037; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <h1>DC형 퇴직연금 ETF 투자 시스템 — 마스터플랜 v2</h1>
+    <p>원안 대비 구축 현황 전면 비교 · 2026-07-02 기준</p>
+    <div class="header-meta">
+      <span class="meta-chip red">⚠ 위험자산 최대 70%</span>
+      <span class="meta-chip red">✕ 레버리지·인버스 금지</span>
+      <span class="meta-chip">🇰🇷 국내 상장 ETF만</span>
+      <span class="meta-chip green">✓ 하드코딩 완전 금지</span>
+      <span class="meta-chip green">✓ KRX 단일 가격 출처</span>
+      <span class="meta-chip green">✓ 4중 데이터 검증</span>
+    </div>
+  </div>
+
+  <!-- 범례 -->
+  <div class="legend">
+    <div class="legend-item"><span class="dot dot-done"></span> 완성</div>
+    <div class="legend-item"><span class="dot dot-new"></span> 원안 없이 신규 추가</div>
+    <div class="legend-item"><span class="dot dot-miss"></span> 원안 미구현 → 지금 적용 중</div>
+    <div class="legend-item"><span class="dot dot-plan"></span> 향후 계획</div>
+  </div>
+
+  <!-- 통계 -->
+  <div class="stat-bar">
+    <div class="stat-item">
+      <div class="stat-num green">28</div>
+      <div class="stat-label">Python 모듈</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num blue">112</div>
+      <div class="stat-label">완료 Task</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num red">2</div>
+      <div class="stat-label">원안 미구현 (지금 적용)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num orange">4</div>
+      <div class="stat-label">향후 계획</div>
+    </div>
+  </div>
+
+  <!-- 시스템 아키텍처 -->
+  <div class="section-title">⚙️ 시스템 아키텍처 (원안 3-레이어 → 실제 8-레이어로 확장)</div>
+
+  <div class="arch-grid">
+    <!-- Layer 0: 데이터 수집 (신규) -->
+    <div class="layer-box lyr0">
+      <div>
+        <div class="layer-label">Layer 0</div>
+        <div class="layer-sub">데이터 수집 + 검증</div>
+        <div class="layer-sub" style="color:#1565c0;font-weight:700">🆕 신규 (원안 강화)</div>
+      </div>
+      <div class="layer-modules">
+        <span class="mod mod-new">market_data_collector.py</span>
+        <span class="mod mod-new">data_validator.py</span>
+        <span class="mod mod-done">Naver Finance API (1순위)</span>
+        <span class="mod mod-done">pykrx (ETF 종가)</span>
+        <span class="mod mod-done">yfinance (해외)</span>
+        <span class="mod mod-done">FRED API (미국 거시)</span>
+        <span class="mod mod-done">ECOS API (한국 거시)</span>
+        <span class="mod mod-done">4중 검증 (범위·교차·신선도·급변)</span>
+        <span class="mod mod-done">검증 실패 → Gmail+Telegram 경보</span>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <!-- Layer 1: 데이터 파이프라인 (원안) -->
+    <div class="layer-box lyr0">
+      <div>
+        <div class="layer-label">Layer 1</div>
+        <div class="layer-sub">데이터 파이프라인</div>
+        <div class="layer-sub" style="color:#2e7d32;font-weight:700">✅ 원안 완성</div>
+      </div>
+      <div class="layer-modules">
+        <span class="mod mod-done">layer1_data_pipeline.py</span>
+        <span class="mod mod-done">layer1_overlap.py (ETF 중복도)</span>
+        <span class="mod mod-done">macro_data.py (FRED+ECOS)</span>
+        <span class="mod mod-done">news_sentiment.py (네이버 뉴스)</span>
+        <span class="mod mod-done">update_etf_constituents.py</span>
+        <span class="mod mod-done">요약 JSON 출력 (토큰 절약)</span>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <!-- Layer 2: 5인 위원회 (원안) -->
+    <div class="layer-box lyr1">
+      <div>
+        <div class="layer-label">Layer 2</div>
+        <div class="layer-sub">병렬 분석 위원회</div>
+        <div class="layer-sub" style="color:#2e7d32;font-weight:700">✅ 원안 완성</div>
+      </div>
+      <div style="width:100%">
+        <div class="committee-grid">
+          <div class="agent"><div class="agent-icon">🌍</div><div class="agent-name">① 매크로</div><div class="agent-role">달리오 철학<br>금리·환율·국면</div></div>
+          <div class="agent"><div class="agent-icon">🔬</div><div class="agent-name">② ETF구조</div><div class="agent-role">스웬슨 철학<br>중복·쏠림 검증</div></div>
+          <div class="agent"><div class="agent-icon">⚖️</div><div class="agent-name">③ 제도준수</div><div class="agent-role">70% 한도<br>적격·수수료</div></div>
+          <div class="agent"><div class="agent-icon">📉</div><div class="agent-name">④ 리스크</div><div class="agent-role">변동성·MDD<br>모멘텀 신호</div></div>
+          <div class="agent"><div class="agent-icon">💎</div><div class="agent-name">⑤ 밸류</div><div class="agent-role">7대 황금지표<br>매력도 지수</div></div>
+        </div>
+        <div class="lead-bar">🎯 리드(오케스트레이터) 에이전트 — 5개 의견 종합 → 제약조건 JSON 발행</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <!-- Layer 3: 퀀트 엔진 (원안 + 미구현 보완) -->
+    <div class="layer-box lyr2">
+      <div>
+        <div class="layer-label">Layer 3</div>
+        <div class="layer-sub">퀀트 엔진</div>
+        <div class="layer-sub" style="color:#c62828;font-weight:700">🔧 원안 미구현 → 적용 중</div>
+      </div>
+      <div class="layer-modules">
+        <span class="mod mod-done">layer3_quant.py</span>
+        <span class="mod mod-done">portfolio_simulator.py</span>
+        <span class="mod mod-done">rebalance_advisor.py</span>
+        <span class="mod mod-done">backtest.py (Snowball)</span>
+        <span class="mod mod-done">momentum_backtest.py</span>
+        <span class="mod mod-miss">PyPortfolioOpt MPT ← 지금 연동 중</span>
+        <span class="mod mod-miss">Black-Litterman ← 지금 연동 중</span>
+        <span class="mod mod-miss">HRP (계층적 위험배분) ← 지금 연동 중</span>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <!-- Layer 4: 리포트 (원안) -->
+    <div class="layer-box lyr3">
+      <div>
+        <div class="layer-label">Layer 4</div>
+        <div class="layer-sub">리포트 생성</div>
+        <div class="layer-sub" style="color:#2e7d32;font-weight:700">✅ 원안 완성</div>
+      </div>
+      <div class="layer-modules">
+        <span class="mod mod-done">layer4_report.py (전체 리포트)</span>
+        <span class="mod mod-done">daily_report.py (장 마감 리포트)</span>
+        <span class="mod mod-done">weekly_report.py (주간 리포트)</span>
+        <span class="mod mod-miss">daily_report.py --morning ← 지금 추가 중</span>
+        <span class="mod mod-done">5팩터 점수 HTML 리포트</span>
+        <span class="mod mod-done">워치리스트 + 가상매수 섹션</span>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <!-- Layer 5: 알림 (원안) -->
+    <div class="layer-box lyr4">
+      <div>
+        <div class="layer-label">Layer 5</div>
+        <div class="layer-sub">알림 발송</div>
+        <div class="layer-sub" style="color:#2e7d32;font-weight:700">✅ 원안 완성</div>
+      </div>
+      <div class="layer-modules">
+        <span class="mod mod-done">layer5_notify.py</span>
+        <span class="mod mod-done">Gmail SMTP (HTML 리포트)</span>
+        <span class="mod mod-done">Telegram Bot (요약 알림)</span>
+        <span class="mod mod-done">검증 실패 경보</span>
+        <span class="mod mod-miss">장전 8시 모닝 브리핑 ← 지금 등록 중</span>
+        <span class="mod mod-done">장후 15:45 자동 발송 ✅</span>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <!-- Layer 6: 이력 (신규) -->
+    <div class="layer-box lyr6">
+      <div>
+        <div class="layer-label">Layer 6</div>
+        <div class="layer-sub">이력 관리</div>
+        <div class="layer-sub" style="color:#1565c0;font-weight:700">🆕 신규 추가</div>
+      </div>
+      <div class="layer-modules">
+        <span class="mod mod-new">layer6_history.py</span>
+        <span class="mod mod-new">portfolio_tracker.json (5팩터 이력)</span>
+        <span class="mod mod-new">validated_market_data_prev.json</span>
+        <span class="mod mod-new">record_trade.py (매매일지)</span>
+        <span class="mod mod-new">trade_journal.json</span>
+        <span class="mod mod-new">paper_trading.py (가상매수 추적)</span>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+
+    <!-- MCP 레이어 (신규) -->
+    <div class="layer-box lyrMCP">
+      <div>
+        <div class="layer-label">MCP 레이어</div>
+        <div class="layer-sub">대화창 직접 연동</div>
+        <div class="layer-sub" style="color:#1565c0;font-weight:700">🆕 신규 (궁극적 목표)</div>
+      </div>
+      <div class="layer-modules">
+        <span class="mod mod-new">krx_mcp_server.py (ETF 종가)</span>
+        <span class="mod mod-new">dc_pension_mcp_v2.py (종합)</span>
+        <span class="mod mod-new">get_market_snapshot</span>
+        <span class="mod mod-new">get_portfolio_status</span>
+        <span class="mod mod-new">run_daily_report</span>
+        <span class="mod mod-new">collect_and_validate</span>
+        <span class="mod mod-new">financial-services.plugin 자동 실행</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 원안 vs 현재 비교 -->
+  <div class="section-title">📋 원안 마스터플랜 vs 현재 구축 현황</div>
+  <table class="compare-table">
+    <tr>
+      <th width="22%">원안 계획 항목</th>
+      <th width="12%">상태</th>
+      <th width="40%">현재 구현 내용</th>
+      <th width="26%">비고</th>
+    </tr>
+    <tr>
+      <td>FinanceDataReader (데이터 수집)</td>
+      <td><span class="status-done">✅ 완성</span></td>
+      <td>pykrx + yfinance + Naver Finance API로 구현 (더 강화)</td>
+      <td>멀티소스 + 4중 검증으로 상향</td>
+    </tr>
+    <tr>
+      <td>ETF-it (구성종목 파싱·중복도)</td>
+      <td><span class="status-done">✅ 완성</span></td>
+      <td>layer1_overlap.py + update_etf_constituents.py (자체 구현)</td>
+      <td>ETF-it 라이브러리 대신 직접 구현</td>
+    </tr>
+    <tr>
+      <td>PyPortfolioOpt (MVO/BL/HRP 최적화)</td>
+      <td><span class="status-miss">🔧 미구현 → 지금 적용</span></td>
+      <td>설치만 됨 (v1.6.0). layer3_quant.py에 실제 연동 진행 중</td>
+      <td>EfficientFrontier + HRP + Black-Litterman 3가지 모드</td>
+    </tr>
+    <tr>
+      <td>5인 분석 위원회</td>
+      <td><span class="status-done">✅ 완성</span></td>
+      <td>layer2_agents.py — 매크로/ETF구조/제도준수/리스크/밸류 병렬 실행</td>
+      <td>리드 오케스트레이터 + 제약 JSON 완성</td>
+    </tr>
+    <tr>
+      <td>리드 오케스트레이터</td>
+      <td><span class="status-done">✅ 완성</span></td>
+      <td>5개 에이전트 의견 종합 → 투자 결론 JSON 발행</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>장전 8시 리포트</td>
+      <td><span class="status-miss">🔧 미구현 → 지금 등록</span></td>
+      <td>daily_report.py에 --morning 플래그 추가 + 08:00 스케줄 등록 진행 중</td>
+      <td>시장 전 환경·전략 브리핑 포함</td>
+    </tr>
+    <tr>
+      <td>장후 리포트 자동 발송</td>
+      <td><span class="status-done">✅ 완성</span></td>
+      <td>평일 15:45 daily_report.py --notify 자동 실행</td>
+      <td>Gmail HTML + Telegram 요약 동시 발송</td>
+    </tr>
+    <tr>
+      <td>웹 대시보드</td>
+      <td><span class="status-done">✅ 완성</span></td>
+      <td>Cowork Artifact (live) — 포트폴리오·스코어·리밸런싱 실시간 조회</td>
+      <td>모바일 브라우저 접속 가능</td>
+    </tr>
+    <tr>
+      <td>Google Drive 저장</td>
+      <td><span class="status-plan">📋 향후 계획</span></td>
+      <td>현재: data/ 폴더에 로컬 저장</td>
+      <td>Google Drive MCP 연결 시 추가 가능</td>
+    </tr>
+    <tr>
+      <td>API 외부 서비스화</td>
+      <td><span class="status-plan">📋 향후 계획</span></td>
+      <td>현재: 개인 사용 MCP 서버</td>
+      <td>FastAPI + 인증 레이어 추가 필요</td>
+    </tr>
+    <tr>
+      <td>다중 사용자 지원</td>
+      <td><span class="status-plan">📋 향후 계획</span></td>
+      <td>현재: 단일 사용자</td>
+      <td>Phase 3 서비스화 단계</td>
+    </tr>
+  </table>
+
+  <!-- 원안에 없이 신규 추가된 것 -->
+  <div class="section-title">🆕 원안에 없이 새로 추가된 핵심 기능</div>
+  <table class="compare-table">
+    <tr>
+      <th width="30%">신규 기능</th>
+      <th width="40%">설명</th>
+      <th width="30%">파일</th>
+    </tr>
+    <tr>
+      <td>5팩터 스코어링 엔진</td>
+      <td>모멘텀(25) + 수급(20) + 매크로(15~35) + 펀더멘탈(10~30) + 감성(10)</td>
+      <td>portfolio_review.py</td>
+    </tr>
+    <tr>
+      <td>ETF 스크리너 v2</td>
+      <td>3분류(국내/해외지수/해외테마) + 티어별 백분위 분리 스크리닝</td>
+      <td>etf_screener.py</td>
+    </tr>
+    <tr>
+      <td>수급 팩터</td>
+      <td>pykrx 외국인·기관 순매수 20일 백분위 (KRX 공식 데이터)</td>
+      <td>layer1_data_pipeline.py</td>
+    </tr>
+    <tr>
+      <td>뉴스 감성 분석</td>
+      <td>네이버 금융 ETF 뉴스 수집 + 감성 점수화 (긍정/중립/부정)</td>
+      <td>news_sentiment.py</td>
+    </tr>
+    <tr>
+      <td>Snowball 백테스팅</td>
+      <td>상장 5년↑ ETF 모멘텀 전략 성과 검증 + 전략 비교</td>
+      <td>backtest.py, momentum_backtest.py</td>
+    </tr>
+    <tr>
+      <td>워치리스트 매니저</td>
+      <td>편입 후보 관리 + 진입가 추적 + 조건 충족 시 알림</td>
+      <td>watchlist_manager.py</td>
+    </tr>
+    <tr>
+      <td>가상매수 성과 추적</td>
+      <td>실매수 전 paper trading으로 전략 검증</td>
+      <td>paper_trading.py</td>
+    </tr>
+    <tr>
+      <td>매매일지 시스템</td>
+      <td>매수/매도 기록 + 실현손익 자동 계산 + 투자 메모</td>
+      <td>record_trade.py, trade_journal.json</td>
+    </tr>
+    <tr>
+      <td>데이터 검증 에이전트</td>
+      <td>4중 검증 (범위·신선도·교차·급변) + 자동 경보 발송</td>
+      <td>data_validator.py</td>
+    </tr>
+    <tr>
+      <td>대화창 직접 연동 MCP</td>
+      <td>터미널 없이 Cowork 대화창에서 최신 데이터 자동 조회·분석</td>
+      <td>dc_pension_mcp_v2.py</td>
+    </tr>
+    <tr>
+      <td>헬스체크 시스템</td>
+      <td>파이프라인 이상 감지 + 경보 임계값 설정</td>
+      <td>health_check.py</td>
+    </tr>
+    <tr>
+      <td>ECOS API 연동</td>
+      <td>한국은행 경제통계시스템 — 기준금리 자동 수집</td>
+      <td>macro_data.py</td>
+    </tr>
+  </table>
+
+  <!-- 업데이트 로드맵 -->
+  <div class="section-title">🗓 업데이트 로드맵 (4단계)</div>
+  <div class="roadmap">
+    <div class="phase ph0">
+      <div class="phase-badge">0</div>
+      <div class="phase-name">기반 완성</div>
+      <div class="phase-period">✅ 완료</div>
+      <div class="phase-item"><span class="ci">✅</span> 데이터 파이프라인 구축</div>
+      <div class="phase-item"><span class="ci">✅</span> 5팩터 스코어링 엔진</div>
+      <div class="phase-item"><span class="ci">✅</span> 5인 분석 위원회</div>
+      <div class="phase-item"><span class="ci">✅</span> 퀀트 엔진 기본</div>
+      <div class="phase-item"><span class="ci">✅</span> Gmail + Telegram 알림</div>
+      <div class="phase-item"><span class="ci">✅</span> 이력 관리 시스템</div>
+      <div class="phase-item"><span class="ci">✅</span> 장후 15:45 자동화</div>
+      <div class="phase-item"><span class="ci">✅</span> ETF 스크리너 + 백테스팅</div>
+      <div class="phase-item"><span class="ci">✅</span> 매매일지 + 가상매수</div>
+    </div>
+    <div class="phase ph1">
+      <div class="phase-badge">1</div>
+      <div class="phase-name">원안 복원 중</div>
+      <div class="phase-period">🔧 지금 진행</div>
+      <div class="phase-item"><span class="ci">🔧</span> PyPortfolioOpt 연동<br><small style="color:#888;margin-left:12px">MVO / HRP / Black-Litterman</small></div>
+      <div class="phase-item"><span class="ci">🔧</span> 장전 8시 모닝 브리핑<br><small style="color:#888;margin-left:12px">시장 환경·전략 요약 발송</small></div>
+      <div class="phase-item"><span class="ci">🔧</span> 마스터플랜 v2 문서화</div>
+      <div class="phase-item"><span class="ci">📋</span> MCP v2 플러그인 활성화<br><small style="color:#888;margin-left:12px">Claude 재시작 후 자동 작동</small></div>
+    </div>
+    <div class="phase ph2">
+      <div class="phase-badge">2</div>
+      <div class="phase-name">대화창 완전 자동화</div>
+      <div class="phase-period">📋 다음 단계</div>
+      <div class="phase-item"><span class="ci">📋</span> MCP v2 실전 연동<br><small style="color:#888;margin-left:12px">대화창에서 질문만으로 분석</small></div>
+      <div class="phase-item"><span class="ci">📋</span> Google Drive 저장<br><small style="color:#888;margin-left:12px">리포트 클라우드 동기화</small></div>
+      <div class="phase-item"><span class="ci">📋</span> 포트폴리오 자동 업데이트<br><small style="color:#888;margin-left:12px">이미지 업로드 → 자동 반영</small></div>
+      <div class="phase-item"><span class="ci">📋</span> 실적발표 캘린더 자동화</div>
+    </div>
+    <div class="phase ph3">
+      <div class="phase-badge">3</div>
+      <div class="phase-name">서비스화</div>
+      <div class="phase-period">📋 장기 목표</div>
+      <div class="phase-item"><span class="ci">📋</span> FastAPI 서버 구축</div>
+      <div class="phase-item"><span class="ci">📋</span> 외부 웹 대시보드</div>
+      <div class="phase-item"><span class="ci">📋</span> 다중 사용자 지원</div>
+      <div class="phase-item"><span class="ci">📋</span> 모바일 앱 연동</div>
+    </div>
+  </div>
+
+  <!-- 최종 목표 -->
+  <div class="section-title">🎯 최종 목표 달성 현황</div>
+  <div class="goal-grid">
+    <div class="goal-item">
+      <div class="goal-icon">📊</div>
+      <div class="goal-title">1일 2회 자동 리포트</div>
+      <div class="goal-sub">장전 8시 · 장후 15:45 자동 발송</div>
+      <div class="goal-status gs-wip">⚡ 진행 중 — 장후만 완성, 장전 추가 중</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">💬</div>
+      <div class="goal-title">대화창 최신 데이터 자동 분석</div>
+      <div class="goal-sub">터미널 없이 Claude와 대화만으로</div>
+      <div class="goal-status gs-wip">⚡ 진행 중 — MCP v2 구축 완료, 활성화 대기</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">🔬</div>
+      <div class="goal-title">퀀트 기반 최적 비중</div>
+      <div class="goal-sub">MPT · HRP · Black-Litterman</div>
+      <div class="goal-status gs-wip">⚡ 진행 중 — PyPortfolioOpt 연동 중</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">📱</div>
+      <div class="goal-title">언제 어디서나 확인</div>
+      <div class="goal-sub">웹 대시보드 · 모바일 접속</div>
+      <div class="goal-status gs-done">✅ 완성 — Cowork Artifact</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">🛡️</div>
+      <div class="goal-title">데이터 신뢰성 100%</div>
+      <div class="goal-sub">하드코딩 금지 · 4중 검증</div>
+      <div class="goal-status gs-done">✅ 완성 — data_validator.py</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">🚀</div>
+      <div class="goal-title">서비스화 · 외부 공개</div>
+      <div class="goal-sub">API · 다중 사용자</div>
+      <div class="goal-status gs-plan">📋 향후 계획</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; font-size:10px; color:#aaa; margin-top:20px; padding-top:12px; border-top:1px solid #e8e8e8;">
+    DC형 퇴직연금 ETF 투자 시스템 마스터플랜 v2 · 2026-07-02 · 총 28개 모듈 · 112 Task 완료
+  </div>
+</div>
+</body>
+</html>

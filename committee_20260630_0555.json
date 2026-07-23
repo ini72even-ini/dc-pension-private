@@ -1,0 +1,219 @@
+{
+  "as_of": "2026-06-30T05:55:03+09:00",
+  "mode": "MOCK",
+  "input_summary_as_of": "2026-06-30T05:55:03+09:00",
+  "dc_constraint_check": {
+    "risk_limit_pct": 70.0,
+    "current_risk_pct": 62.05,
+    "headroom_pct": 7.95,
+    "alert": "🟢 정상"
+  },
+  "committee_results": {
+    "macro": {
+      "agent": "macro_dallio",
+      "economic_phase": "성장↑ × 인플레↓ (골디락스 전환 초입)",
+      "phase_description": "미국 기준금리 4.5%로 하락 전환 중. 달러/원 1365원의 강달러 환경. KOSPI 상승추세 유지 중으로 위험자산 선호 국면이나 고환율 리스크 공존.",
+      "favorable_assets": [
+        "미국 주식 ETF (환차익 포함)",
+        "글로벌 테크",
+        "단기 국채"
+      ],
+      "unfavorable_assets": [
+        "원화 채권",
+        "내수 소비재"
+      ],
+      "portfolio_alignment": "neutral",
+      "risk_ratio_direction": "maintain",
+      "risk_ratio_target_range": "65-70%",
+      "key_concern": "강달러(1,540원) 지속 시 수입 물가 상승으로 국내 금리 인하 지연 가능",
+      "opinion": "현재 금리인하 전환 + 강달러 국면은 미국 자산 보유에 유리합니다. 단, 위험자산이 이미 한도(69.7%)에 근접해 신규 추가는 불가. 기존 미국 ETF 비중을 유지하고 내수 섹터(증권·로봇)의 모멘텀 약화를 모니터링해야 합니다."
+    },
+    "etf_struct": {
+      "agent": "etf_structure_swensen",
+      "concentration_risk": "high",
+      "dominant_theme": "AI·반도체·기술",
+      "dominant_theme_pct": 46.6,
+      "overlap_assessment": "high",
+      "bloated_positions": [
+        "PLUS 글로벌HBM반도체 (매입 대비 3배 성장, 비중 26.2%)"
+      ],
+      "missing_asset_classes": [
+        "원자재/에너지",
+        "리츠(부동산)",
+        "인도·신흥국",
+        "글로벌 채권"
+      ],
+      "reduce_candidates": [
+        "PLUS 글로벌HBM반도체",
+        "KODEX 증권"
+      ],
+      "add_candidates": [
+        "글로벌 배당 ETF",
+        "원자재 ETF",
+        "미국 단기채 ETF"
+      ],
+      "opinion": "포트폴리오의 46.6%가 AI·반도체·기술 테마에 집중되어 있어 스웬슨 기준의 진정한 분산과는 거리가 멉니다. HBM반도체 ETF가 수익률 +186%로 불어나 원래 의도한 비중의 3배가 됐습니다. 테마 내 ETF 간 중복도가 높아 실질적 분산 효과가 낮습니다. 일부 차익 실현 후 원자재·글로벌 배당 등 상관관계가 낮은 자산군으로 분산할 것을 권고합니다."
+    },
+    "compliance": {
+      "agent": "compliance",
+      "compliance_status": "warning",
+      "violations": [],
+      "risk_ratio_status": {
+        "current": 62.05,
+        "limit": 70.0,
+        "headroom_pct": 7.95,
+        "max_additional_buy_krw": 26070635.0
+      },
+      "rebalancing_constraints": [
+        "위험자산 추가 매수 최대 한도: 약 85만원 (시가 기준)",
+        "ETF 매도 후 안전자산 재배치 시 위험자산 비중 즉시 재계산 필요",
+        "레버리지·인버스 ETF 매수 절대 금지",
+        "국내 상장 ETF만 매수 가능 (미국 직상장 ETF 불가)"
+      ],
+      "expense_ratio_concern": "PLUS 글로벌HBM반도체(0.45%), KODEX 로봇액티브(0.40%) 수수료가 상대적으로 높음. TIGER 미국S&P500(0.07%)과 비교하면 장기 비용 차이가 큼.",
+      "recommended_action": "신규 ETF 매수 금지. 기존 보유 조정(일부 매도 → 안전자산 이동)만 가능.",
+      "opinion": "레버리지·인버스 보유 없어 상품 적격성은 이상 없습니다. 단, 위험자산 69.7%는 한도 70%까지 0.3%p 여유로 사실상 신규 매수 불가 상태입니다. 리밸런싱은 고수익 ETF 일부 매도 → 안전자산 보강 방향으로만 진행해야 합니다."
+    },
+    "risk": {
+      "agent": "risk_momentum",
+      "portfolio_risk_level": "high",
+      "momentum_signals": {
+        "PLUS 글로벌HBM반도체": "강한매수",
+        "KODEX AI전력핵심설비": "매수",
+        "KODEX 증권": "강한매도",
+        "KODEX 로봇액티브": "중립",
+        "TIGER 미국S&P500": "매수",
+        "KODEX 미국AI테크TOP10": "매수",
+        "KODEX 삼성전자SK하이닉스채권혼합50": "매수"
+      },
+      "high_mdd_warning": [
+        "KODEX AI전력핵심설비 (MDD -40.8%)",
+        "KODEX 증권 (MDD -39.7%)",
+        "KODEX 로봇액티브 (MDD -34.3%)"
+      ],
+      "red_alert_positions": [
+        {
+          "name": "KODEX 증권",
+          "reason": "3M 모멘텀 -22.2% (유일한 마이너스) + MDD -39.7% + 비중 7.9%"
+        },
+        {
+          "name": "KODEX AI전력핵심설비",
+          "reason": "MDD -40.8%로 최대 낙폭 1위, 비중 13.3%로 두 번째로 큰 ETF"
+        }
+      ],
+      "portfolio_beta_estimate": "1.35",
+      "stop_loss_candidates": [
+        "KODEX 증권"
+      ],
+      "opinion": "포트폴리오 전체 베타가 1.35로 추정되어 시장 대비 변동성이 높습니다. KODEX 증권은 유일하게 3M 모멘텀이 마이너스(-22.2%)이며 MDD도 -39.7%로 즉각적인 비중 축소 또는 매도 검토가 필요합니다. KODEX AI전력핵심설비의 MDD -40.8%도 주의가 필요하나 1M 모멘텀이 플러스이므로 관찰 유지. HBM반도체는 추세가 강하지만 비중 26.2%의 단일 집중 리스크가 큽니다."
+    },
+    "valuation": {
+      "agent": "valuation",
+      "overall_attractiveness": "expensive",
+      "overheated_positions": [
+        {
+          "name": "PLUS 글로벌HBM반도체",
+          "profit_rate": 186.8,
+          "concern": "단기 급등 후 고평가 구간. HBM 사이클 피크 리스크."
+        },
+        {
+          "name": "KODEX AI전력핵심설비",
+          "profit_rate": 119.1,
+          "concern": "AI 전력 테마 단기 과열. 실적 가시성 확인 필요."
+        }
+      ],
+      "attractive_positions": [
+        {
+          "name": "TIGER 미국S&P500",
+          "reason": "MDD가 낮고 금리인하 수혜. 장기 코어 자산으로 적합."
+        },
+        {
+          "name": "이율보증형(3년)",
+          "reason": "확정 이율로 안전자산 역할 충실. 금리 하락 전 이율 확정 유효."
+        }
+      ],
+      "valuation_by_sector": {
+        "AI·반도체": "expensive",
+        "국내금융(증권)": "fair",
+        "로봇·자동화": "fair",
+        "미국대형주(S&P500)": "fair",
+        "채권혼합": "fair"
+      },
+      "profit_taking_urgency": "high",
+      "profit_taking_candidates": [
+        "PLUS 글로벌HBM반도체",
+        "KODEX AI전력핵심설비"
+      ],
+      "opinion": "포트폴리오 전체 수익률이 +56.4%로 훌륭하지만, HBM반도체(+187%)와 AI전력(+119%)은 단기 급등 후 조정 리스크가 높습니다. 이 두 종목의 차익 일부를 실현하여 안전자산을 보강하는 것이 적절한 시점입니다. TIGER 미국S&P500은 금리인하 국면에서 장기 보유 매력이 있어 유지 권고합니다."
+    }
+  },
+  "lead_decision": {
+    "agent": "lead_orchestrator",
+    "decision_summary": "위험자산 한도 임박(69.7%)으로 신규 매수 불가. AI·반도체 섹터 과열 및 KODEX 증권 모멘텀 약화로 선별적 차익실현 후 안전자산 보강 방향으로 결정.",
+    "rebalancing_direction": "reduce_risk",
+    "target_risk_ratio": 65.0,
+    "target_safe_ratio": 35.0,
+    "action_items": [
+      {
+        "action": "매도",
+        "ticker": "442580",
+        "name": "PLUS 글로벌HBM반도체",
+        "direction": "26.2% → 18-20%",
+        "priority": "high",
+        "reason": "수익률 +187% 차익실현. 단일 종목 26.2%는 과도한 집중. 매도 후 안전자산 이동."
+      },
+      {
+        "action": "매도",
+        "ticker": "102970",
+        "name": "KODEX 증권",
+        "direction": "7.9% → 0-4%",
+        "priority": "high",
+        "reason": "유일한 3M 마이너스 모멘텀(-22.2%) + MDD -39.7%. 위험 대비 기대수익 불리."
+      },
+      {
+        "action": "유지",
+        "ticker": "360750",
+        "name": "TIGER 미국S&P500",
+        "direction": "8.6% 유지",
+        "priority": "low",
+        "reason": "금리인하 수혜, MDD -5.7%로 가장 안정적. 강달러 환차익도 기대."
+      },
+      {
+        "action": "유지",
+        "ticker": "487240",
+        "name": "KODEX AI전력핵심설비",
+        "direction": "13.3% 유지·관찰",
+        "priority": "medium",
+        "reason": "MDD -40.8% 주의하나 1M 모멘텀 양호. 단기 관찰 후 재평가."
+      }
+    ],
+    "constraints_for_quant": {
+      "max_weight_per_etf": 20.0,
+      "min_safe_ratio": 35.0,
+      "max_risk_ratio": 65.0,
+      "sector_caps": {
+        "AI·반도체": 35.0
+      },
+      "forbidden_actions": [
+        "레버리지·인버스 ETF 매수",
+        "해외 직상장 ETF 매수",
+        "위험자산 신규 추가"
+      ]
+    },
+    "committee_consensus": "strong",
+    "overall_opinion": "5인 위원회 전원이 위험자산 축소 방향에 동의합니다. 핵심은 두 가지입니다. 첫째, HBM반도체 ETF의 차익 일부 실현(목표 비중 20% 이하)으로 안전자산 비중을 35%로 높입니다. 둘째, KODEX 증권을 축소 또는 매도하여 부정적 모멘텀 리스크를 제거합니다. 목표 위험자산 비중은 65%로, 이는 DC형 한도에서 5%p 여유를 두는 보수적 운용입니다. 퀀트 엔진에서 이 제약 조건을 반영해 최적 비중을 계산해 주세요."
+  },
+  "constraints_for_quant_engine": {
+    "max_weight_per_etf": 20.0,
+    "min_safe_ratio": 35.0,
+    "max_risk_ratio": 65.0,
+    "sector_caps": {
+      "AI·반도체": 35.0
+    },
+    "forbidden_actions": [
+      "레버리지·인버스 ETF 매수",
+      "해외 직상장 ETF 매수",
+      "위험자산 신규 추가"
+    ]
+  }
+}
